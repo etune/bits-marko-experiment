@@ -1,0 +1,62 @@
+export interface Input {
+    value?: string;
+    onValueChange?: (value: string) => void;
+    open?: boolean;
+    onOpenChange?: (open: boolean) => void;
+    renderBody?: Marko.Body;
+    [key: string]: unknown;
+}
+
+<let/stateValue=input.value>
+<let/stateOpen=(input.open ?? false)>
+
+<let/triggerRef=null>
+
+<const/isControlledValue=input.value !== undefined>
+<const/isControlledOpen=input.open !== undefined>
+
+<const/currentValue=(isControlledValue ? input.value : stateValue)>
+<const/isOpen=(isControlledOpen ? input.open : stateOpen)>
+
+<const/handleValueChange=(newValue: string) => {
+    if (!isControlledValue) {
+        stateValue = newValue;
+    }
+    input.onValueChange?.(newValue);
+}>
+
+<const/handleOpenChange=(newOpen: boolean) => {
+    if (!isControlledOpen) {
+        stateOpen = newOpen;
+    }
+    input.onOpenChange?.(newOpen);
+}>
+
+<const/setTriggerRef=(el: HTMLElement | null) => {
+    console.log("Select: setTriggerRef called with:", el);
+    triggerRef = el;
+}>
+
+<const/toggle=() => {
+    console.log("Select: toggle called, current open:", isOpen);
+    handleOpenChange(!isOpen);
+}>
+
+<const/close=() => {
+    handleOpenChange(false);
+}>
+
+<effect() {}/>
+
+<${input.renderBody}(
+    {
+        value: currentValue,
+        open: isOpen,
+        triggerRef: triggerRef,
+        setTriggerRef: setTriggerRef,
+        handleValueChange: handleValueChange,
+        handleOpenChange: handleOpenChange,
+        toggle: toggle,
+        close: close,
+    },
+)/>

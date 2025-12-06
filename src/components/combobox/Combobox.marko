@@ -1,0 +1,66 @@
+export interface Input {
+    value?: string;
+    onValueChange?: (value: string) => void;
+    inputValue?: string;
+    onInputValueChange?: (value: string) => void;
+    open?: boolean;
+    onOpenChange?: (open: boolean) => void;
+
+    class?: string;
+    renderBody?: Marko.Body;
+    [key: string]: unknown;
+}
+
+<let/isOpen=(input.open ?? false)>
+<let/internalInputValue=(input.inputValue ?? "")>
+<let/selectedValue=input.value>
+<let/triggerRef=null>
+
+<const/setOpen=(newOpen: boolean) => {
+    isOpen = newOpen;
+    input.onOpenChange?.(newOpen);
+}>
+
+<const/setInputValue=(val: string) => {
+    internalInputValue = val;
+    input.onInputValueChange?.(val);
+    if (!isOpen && val) {
+        setOpen(true);
+    }
+}>
+
+<const/handleSelect=(val: string) => {
+    selectedValue = val;
+    input.onValueChange?.(val);
+
+    // Typically combobox updates text on selection, but it depends on behavior (autocompelte vs search)
+    // For simple combobox, yes.
+    internalInputValue = val;
+    input.onInputValueChange?.(val);
+
+    setOpen(false);
+}>
+
+<return={
+    open: isOpen,
+    inputValue: internalInputValue,
+    triggerRef,
+    setTriggerRef: (el: HTMLElement) => {
+        triggerRef = el;
+    },
+    setInputValue,
+    setOpen,
+    handleSelect,
+}/>
+
+<${input.renderBody}({
+    open: isOpen,
+    inputValue: internalInputValue,
+    triggerRef,
+    setTriggerRef: (el: HTMLElement) => {
+        triggerRef = el;
+    },
+    setInputValue,
+    setOpen,
+    handleSelect,
+})/>

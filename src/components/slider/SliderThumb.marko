@@ -1,0 +1,40 @@
+export interface Input {
+    class?: string;
+    index?: number;
+    [key: string]: unknown;
+}
+<!--
+    SliderThumb needs to receive context from Slider.
+    However, since we are using `renderBody` args, the PARENT (SliderDemoInner) receives the context
+    and must pass it down to SliderThumb, OR we assume SliderThumb is used as a child that accepts these attributes.
+-->
+
+<let/context=input.context>
+-- ${" "}<!-- Context passed from parent usage -->
+<const/index=(input.index ?? 0)>
+<const/value=(context?.values?.[index] ?? 0)>
+<const/min=(context?.min ?? 0)>
+<const/max=(context?.max ?? 100)>
+<const/percentage=((value - min) / (max - min)) * 100>
+
+<const/style=`${context?.orientation === "vertical" ? "bottom" : "left"}: ${percentage}%`>
+<!--
+    TODO: Add pointer event listeners here for dragging.
+    Ideally, pointerdown on the thumb initiates capture.
+-->
+
+<const/{
+    class: className,
+    index: inputIndex,
+    context: inputContext,
+    ...attrs
+}=input>
+
+<span
+    data-bits-slider-thumb=""
+    data-orientation=context?.orientation
+    role="slider"
+    tabindex=0
+    class=input.class
+    style=style
+    ...attrs/>

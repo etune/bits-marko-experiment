@@ -1,0 +1,31 @@
+import { boolToStrTrueOrUndef } from "../../internal/attrs";
+import type { Orientation } from "./types";
+export interface Input {
+  orientation?: Orientation;
+  decorative?: boolean;
+  class?: string;
+  renderBody?: Marko.Body;
+  [key: string]: unknown;
+}
+
+<const/orientation=(input.orientation ?? "horizontal")>
+<const/decorative=(input.decorative ?? false)>
+
+<const/{
+  orientation: inputOrientation,
+  decorative: inputDecorative,
+  class: className,
+  renderBody,
+  ...attrs
+}=input>
+
+<div
+  ...attrs
+  data-bits-separator-root=""
+  role=(decorative ? "none" : "separator")
+  aria-orientation=orientation
+  aria-hidden=boolToStrTrueOrUndef(decorative)
+  data-orientation=orientation
+  class=input.class>
+  <${input.renderBody || input.content}/>
+</div>

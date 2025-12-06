@@ -1,0 +1,77 @@
+import RadioGroup from "../components/radio-group/RadioGroup.marko";
+import RadioGroupItem from "../components/radio-group/RadioGroupItem.marko";
+
+<let/value="comfortable">
+
+<RadioGroup value=value onValueChange=(v) => (value = v) class="grid gap-2">
+    <@renderBody|{ value: groupValue, setValue, disabled }|>
+
+        <div class="flex items-center space-x-2">
+            <RadioGroupItem
+                value="default"
+                groupValue=groupValue
+                setValue=setValue
+                id="r1"
+                class="aspect-square h-4 w-4 rounded-full border border-primary text-primary ring-offset-background focus:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 disabled:cursor-not-allowed disabled:opacity-50 data-[state=checked]:bg-primary data-[state=checked]:text-primary-foreground">
+                <@renderBody|{ checked }|>
+                    <if=checked>
+                        <span class="flex items-center justify-center">
+                            <!-- Simple circle indicator -->
+                            <div class="h-2.5 w-2.5 rounded-full bg-current"/>
+                        </span>
+                    </if>
+                </@renderBody>
+            </RadioGroupItem>
+            <label
+                for="r1"
+                class="text-sm font-medium leading-none peer-disabled:cursor-not-allowed peer-disabled:opacity-70">
+                Default
+            </label>
+        </div>
+
+        <div class="flex items-center space-x-2">
+            <RadioGroupItem
+                value="comfortable"
+                groupValue=groupValue
+                setValue=setValue
+                id="r2"
+                class="aspect-square h-4 w-4 rounded-full border border-primary text-primary ring-offset-background focus:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 disabled:cursor-not-allowed disabled:opacity-50 data-[state=checked]:bg-primary data-[state=checked]:text-primary-foreground">
+                <@renderBody|{ checked }|>
+                    <if=checked>
+                        <span class="flex items-center justify-center">
+                            <div class="h-2.5 w-2.5 rounded-full bg-current"/>
+                        </span>
+                    </if>
+                </@renderBody>
+            </RadioGroupItem>
+            <label
+                for="r2"
+                class="text-sm font-medium leading-none peer-disabled:cursor-not-allowed peer-disabled:opacity-70">
+                Comfortable
+            </label>
+        </div>
+
+        <div class="flex items-center space-x-2">
+            <RadioGroupItem
+                value="compact"
+                groupValue=groupValue
+                setValue=setValue
+                id="r3"
+                class="aspect-square h-4 w-4 rounded-full border border-primary text-primary ring-offset-background focus:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 disabled:cursor-not-allowed disabled:opacity-50 data-[state=checked]:bg-primary data-[state=checked]:text-primary-foreground">
+                <@renderBody|{ checked }|>
+                    <if=checked>
+                        <span class="flex items-center justify-center">
+                            <div class="h-2.5 w-2.5 rounded-full bg-current"/>
+                        </span>
+                    </if>
+                </@renderBody>
+            </RadioGroupItem>
+            <label
+                for="r3"
+                class="text-sm font-medium leading-none peer-disabled:cursor-not-allowed peer-disabled:opacity-70">
+                Compact
+            </label>
+        </div>
+    </@renderBody>
+    <!-- Use @renderBody to receive context from RadioGroup -->
+</RadioGroup>

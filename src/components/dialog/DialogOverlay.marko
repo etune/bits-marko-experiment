@@ -1,0 +1,26 @@
+import { getDataOpenClosed } from "../../internal/attrs";
+export interface Input {
+    open?: boolean;
+    close?: () => void;
+    class?: string;
+    renderBody?: Marko.Body;
+    [key: string]: unknown;
+}
+
+<const/{ open, close, class: className, renderBody, ...attrs }=input>
+
+<if=input.open>
+    <div
+        data-bits-dialog-overlay=""
+        data-state=getDataOpenClosed(input.open ?? false)
+        class=input.class
+        ...attrs
+        onClick=() => {
+            // Often overlay click closes dialog, but bits-ui separates interactOutside
+            // We can simulate basic backdrop click close here if desired, or let Content handle it via Listeners
+            // bits-ui usually handles this via specific pointer-events on the overlay
+        }
+        style={ pointerEvents: "auto" }>
+        <${input.renderBody || input.content}/>
+    </div>
+</if>

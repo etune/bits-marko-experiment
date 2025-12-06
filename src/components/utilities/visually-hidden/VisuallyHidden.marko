@@ -1,0 +1,24 @@
+export interface Input {
+    class?: string;
+    renderBody?: Marko.Body;
+    [key: string]: unknown;
+}
+
+<span
+    style={
+        position: "absolute",
+        border: 0,
+        width: "1px",
+        display: "inline-block",
+        height: "1px",
+        padding: 0,
+        margin: "-1px",
+        overflow: "hidden",
+        clip: "rect(0 0 0 0)",
+        whiteSpace: "nowrap",
+        wordWrap: "normal",
+    }
+    class=input.class
+    ...input>
+    <${input.renderBody}/>
+</span>

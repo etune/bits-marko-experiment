@@ -1,0 +1,23 @@
+export interface Input {
+    width?: number;
+    height?: number;
+    class?: string;
+    innerRef?: (el: Element) => void;
+    renderBody?: Marko.Body;
+    [key: string]: unknown;
+}
+
+<let/width=(input.width ?? 10)>
+<let/height=(input.height ?? 5)>
+
+<svg
+    ref=input.innerRef
+    width=width
+    height=height
+    viewBox="0 0 30 10"
+    preserveAspectRatio="none"
+    data-arrow=""
+    class=input.class
+    ...input>
+    <polygon points="0,0 30,0 15,10" fill="currentColor"/>
+</svg>

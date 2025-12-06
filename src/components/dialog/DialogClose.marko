@@ -1,0 +1,19 @@
+export interface Input {
+    close?: () => void;
+    disabled?: boolean;
+    class?: string;
+    renderBody?: Marko.Body;
+    [key: string]: unknown;
+}
+
+<const/{ close, disabled, class: className, renderBody, ...attrs }=input>
+
+<button
+    type="button"
+    data-bits-dialog-close=""
+    onClick=input.close
+    disabled=input.disabled
+    class=input.class
+    ...attrs>
+    <${input.renderBody || input.content}/>
+</button>

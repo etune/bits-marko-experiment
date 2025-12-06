@@ -1,0 +1,22 @@
+import Progress from "../components/progress/Progress.marko";
+import ProgressIndicator from "../components/progress/ProgressIndicator.marko";
+
+<let/progress=13>
+
+<effect() {
+    const timer = setInterval(() => {
+        progress = (p) => (p >= 100 ? 0 : p + 5); // Cycle 0-100
+    }, 500);
+    return () => clearInterval(timer);
+}/>
+
+<Progress
+    class="relative h-4 w-[60%] overflow-hidden rounded-full bg-secondary"
+    value=progress
+    max=100>
+    <@renderBody|{ percentage, state, value, max }|>
+        <ProgressIndicator
+            class="h-full w-full flex-1 bg-primary transition-all"
+            context={ percentage, state, value, max }/>
+    </@renderBody>
+</Progress>

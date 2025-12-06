@@ -1,0 +1,9 @@
+export interface Input {
+    class?: string;
+    renderBody?: Marko.Body;
+    [key: string]: unknown;
+}
+
+<h2 data-bits-dialog-title="" class=input.class ...input>
+    <${input.renderBody}/>
+</h2>

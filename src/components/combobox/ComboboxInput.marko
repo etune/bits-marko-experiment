@@ -1,0 +1,82 @@
+import { getDataOpenClosed } from "../../internal/attrs";
+export interface Input {
+    // Context props
+    open?: boolean;
+    toggle?: () => void;
+    openBool?: boolean; // explicit bool for attrs
+    setOpen?: (open: boolean) => void;
+    inputValue?: string;
+    setInputValue?: (val: string) => void;
+    setTriggerRef?: (el: HTMLElement | null) => void;
+
+    placeholder?: string;
+    disabled?: boolean;
+    class?: string;
+    [key: string]: unknown;
+}
+
+<id/inputId>
+
+<effect() {
+    const el = document.getElementById(inputId);
+    if (el) {
+        input.setTriggerRef?.(el);
+    }
+}/>
+
+<const/handleInput=(e: Event) => {
+    const target = e.target as HTMLInputElement;
+    input.setInputValue?.(target.value);
+    if (!input.open) {
+        input.setOpen?.(true);
+    }
+}>
+
+<const/handleKeyDown=(e: KeyboardEvent) => {
+    if (e.key === "ArrowDown") {
+        e.preventDefault();
+        input.setOpen?.(true);
+    }
+    if (e.key === "Escape") {
+        input.setOpen?.(false);
+    }
+    if (e.key === "Enter" && !input.open) {
+        input.setOpen?.(true);
+    }
+}>
+
+<const/handleClick=() => {
+    if (!input.open) {
+        input.setOpen?.(true);
+    }
+}>
+
+<const/{
+    open,
+    toggle,
+    openBool,
+    setOpen,
+    inputValue,
+    setInputValue,
+    setTriggerRef,
+    placeholder,
+    disabled: inputDisabled,
+    class: className,
+    ...attrs
+}=input>
+
+<input
+    id=inputId
+    type="text"
+    role="combobox"
+    aria-expanded=(open ? "true" : "false")
+    aria-autocomplete="list"
+    data-state=getDataOpenClosed(open ?? false)
+    disabled=inputDisabled
+    placeholder=placeholder
+    value=inputValue
+    onInput=handleInput
+    onKeyDown=handleKeyDown
+    onClick=handleClick
+    class=className
+    ...attrs>

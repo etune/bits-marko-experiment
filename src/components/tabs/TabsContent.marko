@@ -1,0 +1,27 @@
+import { getTabDataState } from "../../internal/attrs";
+export interface Input {
+    value: string;
+    class?: string;
+
+    rootValue?: string;
+
+    renderBody?: Marko.Body;
+    [key: string]: unknown;
+}
+
+<const/isActive=input.rootValue === input.value>
+
+<const/{ value, class: className, rootValue, renderBody, ...attrs }=input>
+
+<div
+    data-bits-tabs-content=""
+    role="tabpanel"
+    data-state=getTabDataState(isActive)
+    data-value=input.value
+    hidden=!isActive
+    tabindex="0"
+    class=input.class
+    style=(!isActive ? { display: "none" } : undefined)
+    ...attrs>
+    <${input.renderBody || input.content}/>
+</div>

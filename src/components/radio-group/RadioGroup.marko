@@ -1,0 +1,62 @@
+export interface Input {
+    value?: string;
+    onValueChange?: (value: string) => void;
+    orientation?: "horizontal" | "vertical";
+    dir?: "ltr" | "rtl";
+    name?: string;
+    required?: boolean;
+    disabled?: boolean;
+    class?: string;
+    renderBody?: Marko.Body;
+    [key: string]: unknown;
+}
+
+<let/internalValue=(input.value ?? "")>
+<let/isControlled=input.value !== undefined>
+<const/value=(isControlled ? input.value : internalValue)>
+
+<const/setValue=(newValue: string) => {
+    if (!isControlled) {
+        internalValue = newValue;
+    }
+    input.onValueChange?.(newValue);
+}>
+
+<return={
+    value,
+    setValue,
+    disabled: input.disabled,
+    required: input.required,
+    name: input.name,
+}>
+
+<const/{
+    value: inputValue,
+    onValueChange,
+    orientation: inputOrientation,
+    dir: inputDir,
+    name,
+    required,
+    disabled,
+    class: className,
+    renderBody,
+    ...attrs
+}=input>
+
+<div
+    role="radiogroup"
+    dir=(input.dir ?? "ltr")
+    data-orientation=(input.orientation ?? "vertical")
+    data-disabled=(input.disabled ? "" : undefined)
+    class=input.class
+    ...attrs>
+    <${input.renderBody}(
+        {
+            value,
+            setValue,
+            disabled: input.disabled,
+            required: input.required,
+            name: input.name,
+        },
+    )/>
+</div>

@@ -1,0 +1,12 @@
+<const/{ value, placeholder, class: className, renderBody, ...attrs }=input>
+
+<span data-bits-select-value="" class=className ...attrs>
+    <if=value>
+        ${value}
+    </if>
+    <else>
+        <span style="opacity: 0.5;">
+            ${placeholder}
+        </span>
+    </else>
+</span>

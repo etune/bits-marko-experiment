@@ -1,0 +1,20 @@
+export interface Input {
+    class?: string;
+    level?: 1 | 2 | 3 | 4 | 5 | 6;
+    renderBody?: Marko.Body;
+    [key: string]: unknown;
+}
+
+<let/level=(input.level ?? 3)>
+
+<const/{ class: className, level: inputLevel, renderBody, ...attrs }=input>
+
+<div
+    data-bits-accordion-header=""
+    role="heading"
+    aria-level=level
+    data-heading-level=level
+    class=input.class
+    ...attrs>
+    <${input.renderBody || input.content}/>
+</div>

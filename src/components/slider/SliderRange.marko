@@ -1,0 +1,22 @@
+export interface Input {
+    class?: string;
+    [key: string]: unknown;
+}
+<let/context=input.context>
+<const/values=(context?.values ?? [])>
+<const/min=(context?.min ?? 0)>
+<const/max=(context?.max ?? 100)>
+<!-- Assuming single range [start, end] or 0 to value[0] if single value -->
+<const/value=(values[0] ?? 0)>
+<const/percentage=((value - min) / (max - min)) * 100>
+
+<const/style=`${context?.orientation === "vertical" ? "height" : "width"}: ${percentage}%`>
+
+<const/{ class: className, context: inputContext, ...attrs }=input>
+
+<div
+    data-bits-slider-range=""
+    data-orientation=context?.orientation
+    class=input.class
+    style=style
+    ...attrs/>

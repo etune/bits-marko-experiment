@@ -1,0 +1,52 @@
+export interface Input {
+    value?: number;
+    max?: number;
+    class?: string;
+    asChild?: boolean;
+    renderBody?: Marko.Body;
+    [key: string]: unknown;
+}
+
+<let/value=(input.value ?? 0)>
+<const/max=(input.max ?? 100)>
+<const/percentage=Math.min(100, Math.max(0, (value / max) * 100))>
+
+<const/state=(
+    value === null || value === undefined
+        ? "indeterminate"
+        : value >= max
+          ? "complete"
+          : "loading"
+)>
+
+<return={
+    value,
+    max,
+    percentage,
+    state,
+}>
+
+<const/{
+    value: inputValue,
+    max: inputMax,
+    class: className,
+    renderBody,
+    ...attrs
+}=input>
+
+<div
+    role="progressbar"
+    data-state=state
+    data-value=value
+    data-max=max
+    class=input.class
+    ...attrs>
+    <${input.renderBody}(
+        {
+            value,
+            max,
+            percentage,
+            state,
+        },
+    )/>
+</div>

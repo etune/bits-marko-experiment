@@ -1,0 +1,30 @@
+export interface Input {
+    asChild?: boolean;
+    disabled?: boolean;
+    class?: string;
+
+    // Context
+    setOpen?: (open: boolean) => void;
+
+    renderBody?: Marko.Body;
+    [key: string]: unknown;
+}
+
+<const/handleClick=(e: MouseEvent) => {
+    if (input.disabled) return;
+    input.setOpen?.(false);
+}>
+
+<if=input.asChild>
+    <${input.renderBody}/>
+</if>
+<else>
+    <button
+        type="button"
+        disabled=input.disabled
+        class=input.class
+        onClick=handleClick
+        ...input>
+        <${input.renderBody}/>
+    </button>
+</else>

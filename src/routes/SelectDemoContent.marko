@@ -1,0 +1,17 @@
+import SelectTrigger from "../components/select/SelectTrigger.marko";
+import SelectValue from "../components/select/SelectValue.marko";
+import SelectDemoInner from "./SelectDemoInner.marko";
+
+<SelectTrigger
+    class="btn select-trigger"
+    open=input.open
+    toggle=input.toggle
+    setTriggerRef=input.setTriggerRef>
+    <SelectValue selectedValue=input.value placeholder="Select a fruit"/>
+</SelectTrigger>
+<SelectDemoInner
+    triggerRef=input.triggerRef
+    open=input.open
+    close=input.close
+    selectedValue=input.value
+    onSelect=handleValueChange/>

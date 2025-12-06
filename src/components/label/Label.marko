@@ -1,0 +1,37 @@
+import { createId } from "../../internal/create-id";
+export interface Input {
+  id?: string;
+  for?: string;
+  ref?: HTMLElement | null;
+  class?: string;
+  renderBody?: Marko.Body;
+  [key: string]: unknown;
+}
+
+<let/ref=null>
+<const/id=(input.id ?? createId())>
+
+<const/handleMouseDown=(e: MouseEvent) => {
+  if (e.detail > 1) {
+    e.preventDefault();
+  }
+}>
+
+<const/{
+  id: inputId,
+  for: inputFor,
+  class: className,
+  renderBody,
+  ...attrs
+}=input>
+
+<label
+  ...attrs
+  data-bits-label-root=""
+  id=id
+  for=input.for
+  onMouseDown=handleMouseDown
+  class=input.class
+  ref=ref>
+  <${input.renderBody || input.content}/>
+</label>

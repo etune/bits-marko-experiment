@@ -1,0 +1,11 @@
+export interface Input {
+    class?: string;
+    renderBody?: Marko.Body;
+    [key: string]: unknown;
+}
+
+<const/{ class: className, renderBody, ...attrs }=input>
+
+<div data-bits-combobox-label="" class=className ...attrs>
+    <${renderBody || input.content}/>
+</div>

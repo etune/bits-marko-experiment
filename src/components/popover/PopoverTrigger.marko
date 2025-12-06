@@ -1,0 +1,57 @@
+import { getDataOpenClosed } from "../../internal/attrs";
+export interface Input {
+    asChild?: boolean;
+    disabled?: boolean;
+    class?: string;
+    // Context props
+    open?: boolean;
+    setOpen?: (open: boolean) => void;
+    setTriggerRef?: (el: HTMLElement | null) => void;
+
+    renderBody?: Marko.Body;
+    [key: string]: unknown;
+}
+
+<id/triggerId>
+
+<effect() {
+    const el = document.getElementById(triggerId);
+    if (el) {
+        input.setTriggerRef?.(el);
+    }
+}/>
+
+<const/handleClick=(e: MouseEvent) => {
+    if (input.disabled) return;
+    input.setOpen?.(!input.open);
+}>
+
+<if=input.asChild>
+    <${input.renderBody}/>
+</if>
+<else>
+    <const/{
+        asChild,
+        disabled: inputDisabled,
+        class: className,
+        open: inputOpen,
+        setOpen,
+        setTriggerRef,
+        renderBody,
+        ...attrs
+    }=input>
+
+    <button
+        id=triggerId
+        type="button"
+        aria-haspopup="dialog"
+        aria-expanded=(inputOpen ? "true" : "false")
+        data-state=getDataOpenClosed(inputOpen ?? false)
+        data-disabled=(inputDisabled ? "" : undefined)
+        disabled=inputDisabled
+        class=className
+        onClick=handleClick
+        ...attrs>
+        <${input.renderBody || input.content}/>
+    </button>
+</else>

@@ -1,0 +1,45 @@
+import { getDataOpenClosed, boolToStr } from "../../internal/attrs";
+export interface Input {
+    disabled?: boolean;
+    class?: string;
+
+    isOpen?: boolean;
+    toggle?: () => void;
+    itemDisabled?: boolean;
+
+    renderBody?: Marko.Body;
+    [key: string]: unknown;
+}
+
+<const/isDisabled=input.disabled || input.itemDisabled>
+
+<const/handleClick=(e: MouseEvent) => {
+    if (isDisabled) {
+        e.preventDefault();
+        return;
+    }
+    input.toggle?.();
+}>
+
+<const/{
+    disabled,
+    class: className,
+    isOpen,
+    toggle,
+    itemDisabled,
+    renderBody,
+    ...attrs
+}=input>
+
+<button
+    type="button"
+    data-bits-accordion-trigger=""
+    data-state=getDataOpenClosed(input.isOpen ?? false)
+    aria-expanded=boolToStr(input.isOpen ?? false)
+    disabled=isDisabled
+    data-disabled=(isDisabled ? "" : undefined)
+    onClick=handleClick
+    class=input.class
+    ...attrs>
+    <${input.renderBody || input.content}/>
+</button>

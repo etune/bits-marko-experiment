@@ -1,0 +1,27 @@
+import Toggle from "../../../components/toggle/Toggle.marko";
+
+<let/pressed=false>
+
+<const/url=new URL(input.url)>
+<const/disabled=url.searchParams.get("disabled") === "true">
+
+<main>
+    <button
+        data-testid="binding"
+        onClick() {
+            pressed = !pressed;
+        }>
+        ${pressed}
+    </button>
+
+    <Toggle
+        pressed=pressed
+        onPressedChange(val) {
+            pressed = val;
+        }
+        disabled=disabled
+        aria-label="toggle"
+        data-testid="root">
+        a
+    </Toggle>
+</main>

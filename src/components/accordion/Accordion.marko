@@ -1,0 +1,38 @@
+export interface Input {
+  value?: string | string[];
+  onValueChange?: (value: string | string[]) => void;
+  type?: "single" | "multiple";
+  disabled?: boolean;
+  class?: string;
+  renderBody?: Marko.Body;
+  [key: string]: unknown;
+}
+
+<let/type=(input.type ?? "single")>
+<let/internalValue=(input.value ?? (type === "multiple" ? [] : ""))>
+
+<const/handleValueChange=(newValue: string | string[]) => {
+  internalValue = newValue;
+  input.onValueChange?.(newValue);
+}>
+
+<const/{
+  value,
+  onValueChange,
+  type: inputType,
+  disabled,
+  class: className,
+  renderBody,
+  ...attrs
+}=input>
+
+<div data-bits-accordion-root="" ...attrs>
+  <${input.renderBody}(
+    {
+      rootValue: internalValue,
+      onRootValueChange: handleValueChange,
+      rootType: type,
+      rootDisabled: input.disabled,
+    },
+  )/>
+</div>

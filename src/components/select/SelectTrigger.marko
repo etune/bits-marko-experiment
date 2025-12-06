@@ -1,0 +1,55 @@
+import { getDataOpenClosed, boolToStr } from "../../internal/attrs";
+export interface Input {
+    disabled?: boolean;
+    class?: string;
+    // Context props
+    open?: boolean;
+    toggle?: () => void;
+    setTriggerRef?: (el: HTMLElement | null) => void;
+    renderBody?: Marko.Body;
+    [key: string]: unknown;
+}
+<const/handleClick=(e: MouseEvent) => {
+    if (input.disabled) {
+        e.preventDefault();
+        return;
+    }
+    input.toggle?.();
+}>
+
+<id/triggerId>
+
+<effect() {
+    const el = document.getElementById(triggerId);
+    if (el) {
+        input.setTriggerRef?.(el);
+    }
+}/>
+
+<const/{
+    disabled: inputDisabled,
+    class: className,
+    open,
+    toggle,
+    setTriggerRef,
+    renderBody,
+    ...attrs
+}=input>
+
+<button
+    id=triggerId
+    type="button"
+    role="combobox"
+    aria-controls=(
+        undefined // TODO: link to content id
+    )
+    aria-expanded=boolToStr(open ?? false)
+    aria-haspopup="listbox"
+    data-state=getDataOpenClosed(open ?? false)
+    data-bits-select-trigger=""
+    disabled=inputDisabled
+    onClick=handleClick
+    class=className
+    ...attrs>
+    <${renderBody || input.content}/>
+</button>

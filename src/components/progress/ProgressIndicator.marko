@@ -1,0 +1,24 @@
+export interface Input {
+    class?: string;
+    [key: string]: unknown;
+}
+<!-- 
+    ProgressIndicator needs to receive context from Progress.
+    Similar to SliderThumb, it expects to be passed attributes or context.
+    We'll assume the parent passes the style/attrs or we use a context pattern if needed.
+    For now, let's look for a `percentage` in the input/context.
+-->
+
+<let/context=input.context>
+<const/percentage=(context?.percentage ?? 0)>
+<const/style=`transform: translateX(-${100 - percentage}%)`>
+
+<const/{ class: className, context: inputContext, ...attrs }=input>
+
+<div
+    data-state=context?.state
+    data-value=context?.value
+    data-max=context?.max
+    class=input.class
+    style=style
+    ...attrs/>

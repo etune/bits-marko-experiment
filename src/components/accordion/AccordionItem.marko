@@ -1,0 +1,69 @@
+import { getDataOpenClosed } from "../../internal/attrs";
+export interface Input {
+    value: string;
+    disabled?: boolean;
+    class?: string;
+
+    rootValue?: string | string[];
+    onRootValueChange?: (value: string | string[]) => void;
+    rootType?: "single" | "multiple";
+    rootDisabled?: boolean;
+
+    renderBody?: Marko.Body;
+    [key: string]: unknown;
+}
+
+<const/isOpen=(
+    input.rootType === "multiple"
+        ? Array.isArray(input.rootValue) &&
+          input.rootValue.includes(input.value)
+        : input.rootValue === input.value
+)>
+
+<const/toggle=() => {
+    if (input.disabled || input.rootDisabled) return;
+
+    if (input.rootType === "single") {
+        const newValue = isOpen ? "" : input.value;
+        input.onRootValueChange?.(newValue);
+    } else {
+        // Multiple
+        const currentArray = Array.isArray(input.rootValue)
+            ? input.rootValue
+            : [];
+        let newArray;
+        if (isOpen) {
+            newArray = currentArray.filter((v) => v !== input.value);
+        } else {
+            newArray = [...currentArray, input.value];
+        }
+        input.onRootValueChange?.(newArray);
+    }
+}>
+
+<const/{
+    value,
+    disabled,
+    class: className,
+    rootValue,
+    onRootValueChange,
+    rootType,
+    rootDisabled,
+    renderBody,
+    ...attrs
+}=input>
+
+<div
+    data-bits-accordion-item=""
+    data-state=getDataOpenClosed(isOpen)
+    data-disabled=(input.disabled || input.rootDisabled ? "" : undefined)
+    class=input.class
+    ...attrs>
+    <${input.renderBody || input.content}(
+        {
+            isOpen: isOpen,
+            toggle: toggle,
+            itemDisabled: input.disabled || input.rootDisabled,
+        },
+    )/>
+</div>

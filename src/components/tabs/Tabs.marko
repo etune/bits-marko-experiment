@@ -1,0 +1,41 @@
+export interface Input {
+    value?: string;
+    onValueChange?: (value: string) => void;
+    orientation?: "horizontal" | "vertical";
+    activationMode?: "manual" | "automatic";
+    disabled?: boolean;
+    class?: string;
+    renderBody?: Marko.Body;
+    [key: string]: unknown;
+}
+
+<let/internalValue=(input.value ?? "")>
+<let/orientation=(input.orientation ?? "horizontal")>
+
+<const/handleValueChange=(newValue: string) => {
+    if (newValue === internalValue) return;
+    internalValue = newValue;
+    input.onValueChange?.(newValue);
+}>
+
+<const/{
+    value: inputValue,
+    onValueChange,
+    orientation: inputOrientation,
+    activationMode,
+    disabled,
+    class: className,
+    renderBody,
+    ...attrs
+}=input>
+
+<div data-bits-tabs-root="" data-orientation=orientation ...attrs>
+    <${input.renderBody}(
+        {
+            rootValue: internalValue,
+            onRootValueChange: handleValueChange,
+            rootOrientation: orientation,
+            rootDisabled: input.disabled,
+        },
+    )/>
+</div>

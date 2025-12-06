@@ -1,0 +1,54 @@
+import { getTabDataState, boolToStr } from "../../internal/attrs";
+export interface Input {
+    value: string;
+    disabled?: boolean;
+    class?: string;
+
+    rootValue?: string;
+    onRootValueChange?: (value: string) => void;
+    rootOrientation?: "horizontal" | "vertical";
+    rootDisabled?: boolean;
+
+    renderBody?: Marko.Body;
+    [key: string]: unknown;
+}
+
+<const/isActive=input.rootValue === input.value>
+<const/isDisabled=input.disabled || input.rootDisabled>
+
+<const/handleClick=(e: MouseEvent) => {
+    if (isDisabled) {
+        e.preventDefault();
+        return;
+    }
+    input.onRootValueChange?.(input.value);
+}>
+
+<const/{
+    value,
+    disabled,
+    class: className,
+    rootValue,
+    onRootValueChange,
+    rootOrientation,
+    rootDisabled,
+    renderBody,
+    ...attrs
+}=input>
+
+<button
+    type="button"
+    role="tab"
+    data-bits-tabs-trigger=""
+    data-state=getTabDataState(isActive)
+    data-value=input.value
+    data-orientation=input.rootOrientation
+    data-disabled=(isDisabled ? "" : undefined)
+    aria-selected=boolToStr(isActive)
+    disabled=isDisabled
+    tabindex=(isActive ? 0 : -1)
+    onClick=handleClick
+    class=input.class
+    ...attrs>
+    <${input.renderBody || input.content}/>
+</button>

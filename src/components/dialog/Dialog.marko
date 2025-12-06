@@ -1,0 +1,38 @@
+export interface Input {
+    open?: boolean;
+    onOpenChange?: (open: boolean) => void;
+    renderBody?: Marko.Body;
+    [key: string]: unknown;
+}
+
+<let/stateOpen=(input.open ?? false)>
+<const/isControlled=input.open !== undefined>
+<const/isOpen=(isControlled ? input.open : stateOpen)>
+
+<const/handleOpenChange=(newOpen: boolean) => {
+    if (!isControlled) {
+        stateOpen = newOpen;
+    }
+    input.onOpenChange?.(newOpen);
+}>
+
+<const/toggle=() => {
+    handleOpenChange(!isOpen);
+}>
+
+<const/close=() => {
+    handleOpenChange(false);
+}>
+
+<const/openDialog=() => {
+    handleOpenChange(true);
+}>
+
+<${input.renderBody}(
+    {
+        open: isOpen,
+        toggle: toggle,
+        close: close,
+        openDialog: openDialog,
+    },
+)/>

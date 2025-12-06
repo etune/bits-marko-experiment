@@ -1,0 +1,60 @@
+import Popover from "../components/popover/Popover.marko";
+import PopoverTrigger from "../components/popover/PopoverTrigger.marko";
+import PopoverContent from "../components/popover/PopoverContent.marko";
+import PopoverClose from "../components/popover/PopoverClose.marko";
+
+<div style="display: flex; align-items: center; justify-content: center; padding: 2rem;">
+    <Popover>
+        <PopoverTrigger class="btn">
+            Open Popover
+        </PopoverTrigger>
+        <PopoverContent
+            style="width: 288px; border-radius: 6px; border: 1px solid #e5e5e5; background: white; padding: 16px; box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1), 0 2px 4px -1px rgba(0, 0, 0, 0.06); outline: none; color: black;"
+            sideOffset=5>
+            <div style="display: flex; flex-direction: column; gap: 8px;">
+                <h4 style="font-weight: 500; margin: 0; line-height: 1;">
+                    Dimensions
+                </h4>
+                <p style="font-size: 14px; color: #666; margin: 0;">
+                    Set the dimensions for the layer.
+                </p>
+            </div>
+            <div style="display: grid; gap: 8px; padding-top: 16px;">
+                <div style="display: grid; grid-template-columns: repeat(3, 1fr); align-items: center; gap: 16px;">
+                    <label style="font-size: 14px; font-weight: 500;">
+                        Width
+                    </label>
+                    <input
+                        style="grid-column: span 2; height: 32px; border-radius: 4px; border: 1px solid #e5e5e5; padding: 0 8px; font-size: 14px;"
+                        value="100%">
+                </div>
+                <div style="display: grid; grid-template-columns: repeat(3, 1fr); align-items: center; gap: 16px;">
+                    <label style="font-size: 14px; font-weight: 500;">
+                        Height
+                    </label>
+                    <input
+                        style="grid-column: span 2; height: 32px; border-radius: 4px; border: 1px solid #e5e5e5; padding: 0 8px; font-size: 14px;"
+                        value="25px">
+                </div>
+            </div>
+            <PopoverClose style="position: absolute; top: 8px; right: 8px; padding: 4px; border-radius: 9999px; cursor: pointer; border: none; background: transparent; display: flex; align-items: center; justify-content: center;">
+                <span style="border: 0; clip: rect(0 0 0 0); height: 1px; margin: -1px; overflow: hidden; padding: 0; position: absolute; width: 1px; white-space: nowrap; word-wrap: normal;">
+                    Close
+                </span>
+                <svg
+                    xmlns="http://www.w3.org/2000/svg"
+                    width="16"
+                    height="16"
+                    viewBox="0 0 24 24"
+                    fill="none"
+                    stroke="currentColor"
+                    stroke-width="2"
+                    stroke-linecap="round"
+                    stroke-linejoin="round">
+                    <line x1="18" y1="6" x2="6" y2="18"/>
+                    <line x1="6" y1="6" x2="18" y2="18"/>
+                </svg>
+            </PopoverClose>
+        </PopoverContent>
+    </Popover>
+</div>

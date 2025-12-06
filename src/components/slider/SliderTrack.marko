@@ -1,0 +1,15 @@
+export interface Input {
+    class?: string;
+    renderBody?: Marko.Body;
+    [key: string]: unknown;
+}
+
+<return={}>
+
+<const/{ class: className, renderBody, ...attrs }=input>
+
+<div data-bits-slider-track="" class=input.class ...attrs>
+    <!-- Track doesn't modify context, just passes it through if needed, though usually children are siblings in usage -->
+    <${input.renderBody || input.content}/>
+    ${" "}
+</div>

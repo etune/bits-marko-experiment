@@ -1,0 +1,54 @@
+import { boolToStr } from "../../internal/attrs";
+export interface Input {
+    value: string;
+    disabled?: boolean;
+    class?: string;
+
+    // Explicit Context Props
+    selectedValue?: string;
+    onSelect?: (value: string) => void;
+    close?: () => void;
+
+    renderBody?: Marko.Body;
+    [key: string]: unknown;
+}
+
+<const/{
+    value,
+    disabled: inputDisabled,
+    class: className,
+    selectedValue,
+    onSelect,
+    close,
+    renderBody,
+    ...attrs
+}=input>
+
+<const/isSelected=selectedValue === value>
+
+<const/handleClick=(e: MouseEvent) => {
+    if (inputDisabled) {
+        e.preventDefault();
+        return;
+    }
+    input.onSelect?.(value);
+    input.close?.();
+}>
+
+<div
+    role="option"
+    aria-selected=boolToStr(isSelected)
+    data-state=(isSelected ? "checked" : "unchecked")
+    data-value=value
+    data-disabled=(inputDisabled ? "" : undefined)
+    data-bits-select-item=""
+    onClick=handleClick
+    class=className
+    ...attrs>
+    <span style="display: flex; align-items: center; justify-content: space-between; width: 100%;">
+        <${renderBody || input.content}/>
+        <if=isSelected>
+            <span>check</span>
+        </if>
+    </span>
+</div>

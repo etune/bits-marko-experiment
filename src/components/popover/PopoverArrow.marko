@@ -1,0 +1,15 @@
+import Arrow from "../utilities/arrow/Arrow.marko";
+export interface Input {
+    arrowRef?: (el: Element | null) => void;
+    width?: number;
+    height?: number;
+    class?: string;
+    [key: string]: unknown;
+}
+
+<Arrow
+    innerRef=input.arrowRef
+    class=input.class
+    width=input.width
+    height=input.height
+    ...input/>

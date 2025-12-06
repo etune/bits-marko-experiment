@@ -1,0 +1,13 @@
+import DialogTrigger from "../components/dialog/DialogTrigger.marko";
+import DialogDemoInner from "./DialogDemoInner.marko";
+export interface Input {
+   toggle: () => void;
+   open: boolean;
+   close: () => void;
+}
+
+<DialogTrigger class="btn" toggle=input.toggle open=input.open>
+   Open Dialog
+</DialogTrigger>
+
+<DialogDemoInner open=input.open close=input.close/>

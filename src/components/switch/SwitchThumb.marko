@@ -1,0 +1,22 @@
+import { getDataChecked } from "../../internal/attrs";
+import { createId } from "../../internal/create-id";
+export interface Input {
+    checked?: boolean;
+    id?: string;
+    class?: string;
+    renderBody?: Marko.Body;
+    [key: string]: unknown;
+}
+
+<const/id=(input.id ?? createId())>
+
+<const/{ checked, id: inputId, class: className, renderBody, ...attrs }=input>
+
+<span
+    ...attrs
+    data-bits-switch-thumb=""
+    id=id
+    data-state=getDataChecked(input.checked ?? false)
+    class=input.class>
+    <${input.renderBody || input.content}/>
+</span>

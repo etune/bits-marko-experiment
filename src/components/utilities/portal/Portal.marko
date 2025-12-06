@@ -1,0 +1,25 @@
+export interface Input {
+    class?: string;
+    renderBody?: Marko.Body;
+    [key: string]: unknown;
+}
+
+<id/portalId>
+
+<effect() {
+    const rootEl = document.getElementById(portalId);
+    if (rootEl) {
+        document.body.appendChild(rootEl);
+        return () => {
+            if (rootEl && rootEl.parentNode) {
+                rootEl.parentNode.removeChild(rootEl);
+            }
+        };
+    }
+}/>
+
+<const/{ class: className, renderBody, ...attrs }=input>
+
+<div id=portalId class=input.class ...attrs>
+    <${input.renderBody}/>
+</div>

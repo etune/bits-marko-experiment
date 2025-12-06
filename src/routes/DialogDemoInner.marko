@@ -1,0 +1,33 @@
+import DialogPortal from "../components/dialog/DialogPortal.marko";
+import DialogOverlay from "../components/dialog/DialogOverlay.marko";
+import DialogContent from "../components/dialog/DialogContent.marko";
+import DialogTitle from "../components/dialog/DialogTitle.marko";
+import DialogDescription from "../components/dialog/DialogDescription.marko";
+import DialogClose from "../components/dialog/DialogClose.marko";
+export interface Input {
+    open: boolean;
+    close: () => void;
+}
+
+<DialogPortal>
+    <DialogOverlay class="dialog-overlay" open=input.open close=input.close/>
+    <DialogContent class="dialog-content" open=input.open close=input.close>
+        <DialogTitle class="dialog-title">
+            Edit Profile
+        </DialogTitle>
+        <DialogDescription class="dialog-desc">
+            Make changes to your profile here. Click save when you're done.
+        </DialogDescription>
+
+        <div class="field">
+            <label>Name</label>
+            <input type="text" value="Pedro Duarte">
+        </div>
+
+        <div style="margin-top: 20px; text-align: right">
+            <DialogClose close=input.close class="btn-sm">
+                Save changes
+            </DialogClose>
+        </div>
+    </DialogContent>
+</DialogPortal>

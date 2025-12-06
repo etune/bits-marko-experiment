@@ -1,0 +1,38 @@
+export interface Input {
+    value: string;
+    label?: string;
+    selectedValue?: string;
+    onSelect?: (value: string) => void;
+    close?: () => void;
+
+    class?: string;
+    renderBody?: Marko.Body;
+    [key: string]: unknown;
+}
+
+<const/handleClick=() => {
+    input.onSelect?.(input.value);
+    input.close?.();
+}>
+
+<const/{
+    value,
+    label,
+    selectedValue,
+    onSelect,
+    close,
+    class: className,
+    renderBody,
+    ...attrs
+}=input>
+
+<div
+    role="option"
+    aria-selected=value === selectedValue
+    data-bits-combobox-item=""
+    data-highlighted=""
+    class=className
+    ...attrs
+    onClick=handleClick>
+    <${renderBody || input.content}/>
+</div>

@@ -1,0 +1,66 @@
+import { getDataOpenClosed } from "../../internal/attrs";
+export interface Input {
+    open?: boolean;
+    close?: () => void;
+
+    class?: string;
+    renderBody?: Marko.Body;
+    [key: string]: unknown;
+}
+
+<let/contentRef=null>
+
+<effect() {
+    if (input.open && contentRef) {
+        const handleKeyDown = (e: KeyboardEvent) => {
+            if (e.key === "Escape") {
+                input.close?.();
+            }
+        };
+
+        const handlePointerDown = (e: PointerEvent) => {
+            if (contentRef && !contentRef.contains(e.target as Node)) {
+                // Click outside
+                input.close?.();
+            }
+        };
+
+        document.addEventListener("keydown", handleKeyDown);
+        document.addEventListener("pointerdown", handlePointerDown);
+
+        // Simple Auto Focus
+        const focusable = contentRef.querySelector(
+            'button, [href], input, select, textarea, [tabindex]:not([tabindex="-1"])',
+        ) as HTMLElement;
+        if (focusable) {
+            focusable.focus();
+        } else {
+            contentRef.focus();
+        }
+
+        // Lock Body Scroll (Simple version)
+        const originalOverflow = document.body.style.overflow;
+        document.body.style.overflow = "hidden";
+
+        return () => {
+            document.removeEventListener("keydown", handleKeyDown);
+            document.removeEventListener("pointerdown", handlePointerDown);
+            document.body.style.overflow = originalOverflow;
+        };
+    }
+}/>
+
+<const/{ open, close, class: className, renderBody, ...attrs }=input>
+
+<if=input.open>
+    <div
+        ref=(el) => (contentRef = el)
+        data-bits-dialog-content=""
+        data-state=getDataOpenClosed(input.open ?? false)
+        tabindex="-1"
+        class=input.class
+        style={ outline: "none" }
+        ...attrs>
+        <${input.renderBody || input.content}/>
+    </div>
+</if>

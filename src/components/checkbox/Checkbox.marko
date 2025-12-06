@@ -1,0 +1,99 @@
+import {
+    boolToEmptyStrOrUndef,
+    boolToStr,
+    getAriaChecked,
+    getCheckboxDataState,
+} from "../../internal/attrs";
+import { createId } from "../../internal/create-id";
+export interface Input {
+    checked?: boolean;
+    onCheckedChange?: (checked: boolean) => void;
+    indeterminate?: boolean;
+    onIndeterminateChange?: (indeterminate: boolean) => void;
+    disabled?: boolean;
+    required?: boolean;
+    name?: string;
+    value?: string;
+    class?: string;
+    id?: string;
+    renderBody?: Marko.Body;
+    [key: string]: unknown;
+}
+
+<let/checked=(input.checked ?? false)>
+<let/indeterminate=(input.indeterminate ?? false)>
+<const/id=(input.id ?? createId())>
+
+<const/handleClick=(e) => {
+    if (input.disabled) return;
+    if (indeterminate) {
+        indeterminate = false;
+        input.onIndeterminateChange?.(false);
+        checked = true;
+        input.onCheckedChange?.(true);
+    } else {
+        const newValue = !checked;
+        checked = newValue;
+        input.onCheckedChange?.(newValue);
+    }
+}>
+
+<const/handleKeyDown=(e) => {
+    if (input.disabled) return;
+    if (e.key === "Enter") {
+        e.preventDefault();
+    }
+    if (e.key === " ") {
+        e.preventDefault();
+        handleClick(e);
+    }
+}>
+
+<const/{
+    checked: inputChecked,
+    onCheckedChange,
+    indeterminate: inputIndeterminate,
+    onIndeterminateChange,
+    disabled,
+    required,
+    name,
+    value,
+    class: className,
+    id: inputId,
+    renderBody,
+    ...attrs
+}=input>
+
+<button
+    ...attrs
+    data-bits-checkbox-root=""
+    type="button"
+    role="checkbox"
+    id=id
+    aria-checked=getAriaChecked(checked, indeterminate)
+    aria-required=boolToStr(input.required ?? false)
+    data-state=getCheckboxDataState(checked, indeterminate)
+    data-disabled=boolToEmptyStrOrUndef(input.disabled ?? false)
+    disabled=input.disabled
+    value=input.value
+    onClick=handleClick
+    onKeyDown=handleKeyDown
+    class=input.class>
+    <${input.renderBody || input.content}
+        checked=checked
+        indeterminate=indeterminate/>
+</button>
+
+<if=input.name>
+    <input
+        type="checkbox"
+        aria-hidden="true"
+        hidden
+        tabindex="-1"
+        name=input.name
+        value=input.value
+        checked=checked
+        required=input.required
+        disabled=input.disabled
+        style="position: absolute; opacity: 0; pointer-events: none; margin: 0; transform: translateX(-100%);">
+</if>

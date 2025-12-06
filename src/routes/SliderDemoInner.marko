@@ -1,0 +1,22 @@
+import Slider from "../components/slider/Slider.marko";
+import SliderTrack from "../components/slider/SliderTrack.marko";
+import SliderRange from "../components/slider/SliderRange.marko";
+import SliderThumb from "../components/slider/SliderThumb.marko";
+
+<Slider
+    class="relative flex w-full touch-none select-none items-center"
+    value=[50]
+    onValueChange=(v) => console.log(v)>
+    <@renderBody|
+        { values, min, max, step, orientation, dir, updateValue, disabled },
+    |>
+        <SliderTrack class="relative h-2 w-full grow overflow-hidden rounded-full bg-secondary">
+            <SliderRange
+                class="absolute h-full bg-primary"
+                context={ values, min, max, orientation }/>
+        </SliderTrack>
+        <SliderThumb
+            class="block h-5 w-5 rounded-full border-2 border-primary bg-background ring-offset-background transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 disabled:pointer-events-none disabled:opacity-50"
+            context={ values, min, max, orientation }/>
+    </@renderBody>
+</Slider>

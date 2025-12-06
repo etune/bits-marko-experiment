@@ -1,0 +1,45 @@
+export interface Input {
+    value: string;
+    // Context passed from parent
+    groupValue?: string;
+    setValue?: (value: string) => void;
+    disabled?: boolean; // From group or self
+
+    class?: string;
+    renderBody?: Marko.Body;
+    [key: string]: unknown;
+}
+
+<const/checked=input.value === input.groupValue>
+<const/disabled=input.disabled || false>
+
+<const/handleClick=() => {
+    if (!disabled) {
+        input.setValue?.(input.value);
+    }
+}>
+<!-- We expose checked state via renderBody so content can show indicator -->
+<return={ checked }>
+
+<const/{
+    value,
+    groupValue,
+    setValue,
+    disabled: inputDisabled,
+    class: className,
+    renderBody,
+    ...attrs
+}=input>
+
+<button
+    type="button"
+    role="radio"
+    aria-checked=checked
+    data-state=(checked ? "checked" : "unchecked")
+    data-disabled=(disabled ? "" : undefined)
+    disabled=disabled
+    class=input.class
+    onClick=handleClick
+    ...attrs>
+    <${input.renderBody || input.content}({ checked })/>
+</button>

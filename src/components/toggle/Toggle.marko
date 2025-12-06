@@ -1,0 +1,44 @@
+import { getToggleDataState } from "./toggle-state";
+import { createId } from "../../internal/create-id";
+export interface Input {
+  pressed?: boolean;
+  onPressedChange?: (pressed: boolean) => void;
+  disabled?: boolean;
+  class?: string;
+  id?: string;
+  renderBody?: Marko.Body;
+}
+
+<let/pressed=(input.pressed ?? false)>
+<let/ref=null>
+<const/id=(input.id ?? createId())>
+
+<const/handleClick=(e) => {
+  if (input.disabled) return;
+  const newValue = !pressed;
+  pressed = newValue;
+  input.onPressedChange?.(newValue);
+}>
+
+<const/{
+  pressed: inputPressed,
+  onPressedChange,
+  disabled,
+  class: className,
+  id: inputId,
+  renderBody,
+  ...attrs
+}=input>
+
+<button
+  ...attrs
+  data-bits-toggle-root=""
+  id=id
+  data-disabled=(input.disabled ? "" : undefined)
+  aria-pressed=(pressed ? "true" : "false")
+  data-state=getToggleDataState(pressed)
+  disabled=input.disabled
+  onClick=handleClick
+  class=input.class>
+  <${input.renderBody || input.content} pressed=pressed/>
+</button>

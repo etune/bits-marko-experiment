@@ -1,0 +1,26 @@
+export interface Input {
+    class?: string;
+    rootOrientation?: "horizontal" | "vertical";
+    rootDisabled?: boolean;
+    renderBody?: Marko.Body;
+    [key: string]: unknown;
+}
+
+<const/{
+    class: className,
+    rootOrientation,
+    rootDisabled,
+    renderBody,
+    ...attrs
+}=input>
+
+<div
+    data-bits-tabs-list=""
+    role="tablist"
+    aria-orientation=input.rootOrientation
+    data-orientation=input.rootOrientation
+    data-disabled=(input.rootDisabled ? "" : undefined)
+    class=input.class
+    ...attrs>
+    <${input.renderBody || input.content}/>
+</div>

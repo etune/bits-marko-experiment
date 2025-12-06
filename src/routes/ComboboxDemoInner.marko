@@ -1,0 +1,54 @@
+import ComboboxItem from "../components/combobox/ComboboxItem.marko";
+import ComboboxContent from "../components/combobox/ComboboxContent.marko";
+import ComboboxInput from "../components/combobox/ComboboxInput.marko";
+import ComboboxGroup from "../components/combobox/ComboboxGroup.marko";
+import ComboboxLabel from "../components/combobox/ComboboxLabel.marko";
+import ComboboxSeparator from "../components/combobox/ComboboxSeparator.marko";
+
+<ComboboxInput
+    class="combobox-input"
+    open=input.open
+    toggle=input.toggle
+    setTriggerRef=input.setTriggerRef
+    inputValue=input.inputValue
+    setInputValue=input.setInputValue
+    setOpen=input.setOpen
+    placeholder="Search..."/>
+
+<ComboboxContent
+    class="combobox-content"
+    triggerRef=input.triggerRef
+    open=input.open
+    close=input.close
+    sideOffset=5>
+    <ComboboxGroup class="combobox-group">
+        <ComboboxLabel class="combobox-label">
+            Fruits
+        </ComboboxLabel>
+        <ComboboxItem
+            value="apple"
+            selectedValue=input.value
+            onSelect=input.handleSelect
+            close=input.close
+            class="combobox-item">
+            Apple
+        </ComboboxItem>
+        <ComboboxItem
+            value="banana"
+            selectedValue=input.value
+            onSelect=input.handleSelect
+            close=input.close
+            class="combobox-item">
+            Banana
+        </ComboboxItem>
+    </ComboboxGroup>
+    <ComboboxSeparator class="combobox-separator"/>
+    <ComboboxItem
+        value="blueberry"
+        selectedValue=input.value
+        onSelect=input.handleSelect
+        close=input.close
+        class="combobox-item">
+        Blueberry
+    </ComboboxItem>
+</ComboboxContent>

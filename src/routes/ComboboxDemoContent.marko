@@ -1,0 +1,35 @@
+import ComboboxInput from "../components/combobox/ComboboxInput.marko";
+import ComboboxDemoInner from "./ComboboxDemoInner.marko";
+export interface Input {
+    open: boolean;
+    inputValue: string;
+    triggerRef: HTMLElement | null;
+    setTriggerRef: (el: HTMLElement | null) => void;
+    setInputValue: (val: string) => void;
+    setOpen: (open: boolean) => void;
+    handleSelect: (val: string) => void;
+    value?: string;
+}
+
+<div class="combobox-wrapper" style="position: relative; width: 200px;">
+    <ComboboxInput
+        class="combobox-input field-input"
+        placeholder="Search a fruit..."
+        open=input.open
+        setOpen=input.setOpen
+        inputValue=input.inputValue
+        setInputValue=input.setInputValue
+        setTriggerRef=input.setTriggerRef/>
+
+    <const/handleClose=() => {
+        input.setOpen(false);
+    }>
+
+    <ComboboxDemoInner
+        triggerRef=input.triggerRef
+        open=input.open
+        close=handleClose
+        inputValue=input.inputValue
+        selectedValue=input.value
+        onSelect=input.handleSelect/>
+</div>

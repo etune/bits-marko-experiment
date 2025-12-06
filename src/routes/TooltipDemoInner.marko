@@ -1,0 +1,35 @@
+import TooltipProvider from "../components/tooltip/TooltipProvider.marko";
+import Tooltip from "../components/tooltip/Tooltip.marko";
+import TooltipTrigger from "../components/tooltip/TooltipTrigger.marko";
+import TooltipContent from "../components/tooltip/TooltipContent.marko";
+
+<div style="display: flex; align-items: center; justify-content: center; padding: 2rem; border: 2px solid red;">
+    <h3>Inner Start</h3>
+    <TooltipProvider>
+        <Tooltip|
+            { open, setOpen, triggerRef, setTriggerRef },
+        | delayDuration=300>
+            <TooltipTrigger
+                class="btn"
+                open=open
+                setOpen=setOpen
+                setTriggerRef=setTriggerRef>
+                Hover Me
+            </TooltipTrigger>
+            <TooltipContent
+                open=open
+                triggerRef=triggerRef
+                style="border-radius: 4px; border: 1px solid #e5e5e5; background: black; color: white; padding: 8px 12px; font-size: 12px; box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1);"
+                sideOffset=5>
+                <div style="display: flex; flex-direction: column; gap: 4px;">
+                    <span style="font-weight: bold;">
+                        Add to library
+                    </span>
+                    <span style="color: #ccc;">
+                        Add to your personal library
+                    </span>
+                </div>
+            </TooltipContent>
+        </Tooltip>
+    </TooltipProvider>
+</div>

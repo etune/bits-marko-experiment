@@ -1,0 +1,45 @@
+export interface Input {
+    open?: boolean;
+    onOpenChange?: (open: boolean) => void;
+    delayDuration?: number;
+    renderBody?: Marko.Body;
+    [key: string]: unknown;
+}
+
+<let/internalOpen=(input.open ?? false)>
+<let/isControlled=input.open !== undefined>
+<let/open=(isControlled ? input.open : internalOpen)>
+<let/triggerRef=null>
+
+<const/setOpen=(newOpen: boolean) => {
+    if (!isControlled) {
+        internalOpen = newOpen;
+    }
+    input.onOpenChange?.(newOpen);
+}>
+
+<return={
+    open,
+    setOpen,
+    delayDuration: input.delayDuration ?? 700,
+    triggerRef,
+    setTriggerRef: (el: HTMLElement | null) => (triggerRef = el),
+}>
+
+<const/{
+    open: inputOpen,
+    onOpenChange,
+    delayDuration: inputDelay,
+    renderBody,
+    ...attrs
+}=input>
+
+<${input.renderBody}(
+    {
+        open,
+        setOpen,
+        delayDuration: input.delayDuration ?? 700,
+        triggerRef,
+        setTriggerRef: (el: HTMLElement | null) => (triggerRef = el),
+    },
+)/>

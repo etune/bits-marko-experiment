@@ -1,0 +1,21 @@
+import { getDataOpenClosed } from "../../internal/attrs";
+export interface Input {
+    class?: string;
+
+    isOpen?: boolean;
+
+    renderBody?: Marko.Body;
+    [key: string]: unknown;
+}
+
+<const/{ class: className, isOpen, renderBody, ...attrs }=input>
+
+<div
+    data-bits-accordion-content=""
+    data-state=getDataOpenClosed(input.isOpen ?? false)
+    hidden=!input.isOpen
+    class=input.class
+    style=(!input.isOpen ? { display: "none" } : undefined)
+    ...attrs>
+    <${input.renderBody || input.content}/>
+</div>

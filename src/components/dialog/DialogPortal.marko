@@ -1,0 +1,9 @@
+import Portal from "../utilities/portal/Portal.marko";
+export interface Input {
+    renderBody?: Marko.Body;
+    [key: string]: unknown;
+}
+
+<Portal ...input>
+    <${input.renderBody}/>
+</Portal>

@@ -1,0 +1,76 @@
+import Portal from "../utilities/portal/Portal.marko";
+import { setupFloating } from "../../internal/floating/index";
+import { getDataOpenClosed } from "../../internal/attrs";
+export interface Input {
+    triggerRef?: HTMLElement | null;
+    open?: boolean;
+    setOpen?: (open: boolean) => void;
+    sideOffset?: number;
+
+    class?: string;
+    renderBody?: Marko.Body;
+    [key: string]: unknown;
+}
+
+<id/contentId>
+
+<effect() {
+    const contentEl = document.getElementById(contentId);
+
+    if (input.open && input.triggerRef && contentEl) {
+        const cleanupFloating = setupFloating(input.triggerRef, contentEl, {
+            placement: "bottom", // Default placement
+            offset: input.sideOffset || 5,
+        });
+
+        const handlePointerDown = (e: PointerEvent) => {
+            if (
+                contentEl &&
+                !contentEl.contains(e.target as Node) &&
+                input.triggerRef &&
+                !input.triggerRef.contains(e.target as Node)
+            ) {
+                input.setOpen?.(false);
+            }
+        };
+
+        const handleKeyDown = (e: KeyboardEvent) => {
+            if (e.key === "Escape") {
+                input.setOpen?.(false);
+            }
+        };
+
+        document.addEventListener("pointerdown", handlePointerDown);
+        document.addEventListener("keydown", handleKeyDown);
+
+        return () => {
+            cleanupFloating();
+            document.removeEventListener("pointerdown", handlePointerDown);
+            document.removeEventListener("keydown", handleKeyDown);
+        };
+    }
+}/>
+
+<if=input.open>
+    <Portal>
+        <const/{
+            triggerRef,
+            open: inputOpen,
+            setOpen,
+            sideOffset,
+            class: className,
+            renderBody,
+            ...attrs
+        }=input>
+
+        <div
+            id=contentId
+            data-bits-popover-content=""
+            data-state=getDataOpenClosed(input.open ?? false)
+            class=className
+            style="position: absolute; top: 0; left: 0; z-index: 50; box-sizing: border-box;"
+            ...attrs>
+            <${input.renderBody || input.content}/>
+        </div>
+    </Portal>
+</if>

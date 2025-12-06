@@ -1,0 +1,83 @@
+import { getDataOpenClosed } from "../../internal/attrs";
+export interface Input {
+    asChild?: boolean;
+    disabled?: boolean;
+    class?: string;
+    // Context props
+    open?: boolean;
+    setOpen?: (open: boolean) => void;
+    delayDuration?: number;
+    setTriggerRef?: (el: HTMLElement | null) => void;
+
+    renderBody?: Marko.Body;
+    [key: string]: unknown;
+}
+
+<id/triggerId>
+<let/timeoutId=null>
+
+<effect() {
+    const el = document.getElementById(triggerId);
+    if (el) {
+        input.setTriggerRef?.(el);
+    }
+    return () => {
+        if (timeoutId) clearTimeout(timeoutId);
+    };
+}/>
+
+<const/handlePointerEnter=(e: PointerEvent) => {
+    if (input.disabled) return;
+    if (timeoutId) clearTimeout(timeoutId);
+    // Show after delay
+    timeoutId = setTimeout(() => {
+        input.setOpen?.(true);
+    }, input.delayDuration ?? 700);
+}>
+
+<const/handlePointerLeave=(e: PointerEvent) => {
+    if (timeoutId) clearTimeout(timeoutId);
+    input.setOpen?.(false);
+}>
+
+<const/handleFocus=(e: FocusEvent) => {
+    if (input.disabled) return;
+    if (timeoutId) clearTimeout(timeoutId);
+    input.setOpen?.(true);
+}>
+
+<const/handleBlur=(e: FocusEvent) => {
+    input.setOpen?.(false);
+}>
+
+<if=input.asChild>
+    <${input.renderBody}/>
+</if>
+<else>
+    <const/{
+        asChild,
+        disabled: inputDisabled,
+        class: className,
+        open: inputOpen,
+        setOpen,
+        delayDuration,
+        setTriggerRef,
+        renderBody,
+        ...attrs
+    }=input>
+
+    <button
+        id=triggerId
+        type="button"
+        data-state=getDataOpenClosed(input.open ?? false)
+        data-disabled=(input.disabled ? "" : undefined)
+        disabled=input.disabled
+        class=input.class
+        onPointerEnter=handlePointerEnter
+        onPointerLeave=handlePointerLeave
+        onFocus=handleFocus
+        onBlur=handleBlur
+        ...attrs>
+        <${input.renderBody || input.content}/>
+    </button>
+</else>

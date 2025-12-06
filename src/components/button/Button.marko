@@ -1,0 +1,37 @@
+export interface Input {
+  href?: string;
+  type?: "button" | "submit" | "reset";
+  disabled?: boolean;
+  ref?: HTMLElement | null;
+  class?: string;
+  renderBody?: Marko.Body;
+  [key: string]: unknown;
+}
+
+<let/ref=null>
+<const/isLink=!!input.href>
+<const/tagName=(isLink ? "a" : "button")>
+
+<const/{
+  href,
+  type,
+  disabled,
+  class: className,
+  renderBody,
+  title,
+  ...attrs
+}=input>
+
+<${tagName}
+  ...attrs
+  data-button-root
+  type=(isLink ? undefined : input.type)
+  href=(isLink && !input.disabled ? input.href : undefined)
+  disabled=(isLink ? undefined : input.disabled)
+  aria-disabled=(isLink && input.disabled ? "true" : undefined)
+  role=(isLink && input.disabled ? "link" : undefined)
+  tabindex=(isLink && input.disabled ? -1 : isLink ? undefined : 0)
+  class=input.class
+  ref=ref>
+  <${input.renderBody || input.content}/>
+</>

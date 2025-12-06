@@ -1,0 +1,33 @@
+import { getDataOpenClosed, boolToStr } from "../../internal/attrs";
+export interface Input {
+    toggle?: () => void;
+    open?: boolean; // For aria/data attributes if needed, though usually just trigger action
+
+    disabled?: boolean;
+    class?: string;
+    renderBody?: Marko.Body;
+    [key: string]: unknown;
+}
+
+<const/handleClick=(e: MouseEvent) => {
+    if (input.disabled) {
+        e.preventDefault();
+        return;
+    }
+    input.toggle?.();
+}>
+
+<const/{ toggle, open, disabled, class: className, renderBody, ...attrs }=input>
+
+<button
+    type="button"
+    data-bits-dialog-trigger=""
+    aria-haspopup="dialog"
+    aria-expanded=boolToStr(input.open ?? false)
+    data-state=getDataOpenClosed(input.open ?? false)
+    disabled=input.disabled
+    onClick=handleClick
+    class=input.class
+    ...attrs>
+    <${input.renderBody || input.content}/>
+</button>
