@@ -7,16 +7,21 @@ export interface Input {
   class?: string;
   id?: string;
   renderBody?: Marko.Body;
+  [key: string]: unknown;
 }
 
-<let/pressed=(input.pressed ?? false)>
-<let/ref=null>
+<let/internalPressed=(input.pressed ?? false)>
+<const/isControlled=input.pressed !== undefined>
+<const/pressed=(isControlled ? input.pressed : internalPressed)>
+
 <const/id=(input.id ?? createId())>
 
 <const/handleClick=(e) => {
   if (input.disabled) return;
   const newValue = !pressed;
-  pressed = newValue;
+  if (!isControlled) {
+    internalPressed = newValue;
+  }
   input.onPressedChange?.(newValue);
 }>
 
@@ -30,9 +35,11 @@ export interface Input {
   ...attrs
 }=input>
 
+<const/log=console.log("TOGGLE DISABLED:", input.disabled)>
+
 <button
   ...attrs
-  data-bits-toggle-root=""
+  data-toggle-root=""
   id=id
   data-disabled=(input.disabled ? "" : undefined)
   aria-pressed=(pressed ? "true" : "false")

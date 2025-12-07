@@ -1,0 +1,29 @@
+import Checkbox from "../../../components/checkbox/Checkbox.marko";
+
+<let/checked=false>
+
+<main>
+    <button
+        data-testid="binding"
+        onClick() {
+            checked = !checked;
+        }>
+        ${checked.toString()}
+    </button>
+    <div data-testid="output">
+        ${checked.toString()}
+    </div>
+
+    <Checkbox
+        checked=checked
+        onCheckedChange(val) {
+            checked = val;
+        }
+        data-testid="root">
+        <@indicator>
+            <span data-testid="indicator">
+                Icon
+            </span>
+        </@indicator>
+    </Checkbox>
+</main>

@@ -1,0 +1,27 @@
+import Slider from "../../../components/slider/Slider.marko";
+import SliderTrack from "../../../components/slider/SliderTrack.marko";
+import SliderRange from "../../../components/slider/SliderRange.marko";
+import SliderThumb from "../../../components/slider/SliderThumb.marko";
+
+<let/value=[50]>
+
+<main>
+    <div data-testid="value">
+        ${value[0]}
+    </div>
+    <Slider
+        min=0
+        max=100
+        step=1
+        value=value
+        onValueChange(v) {
+            value = v;
+        }
+        class="w-[200px]"
+        data-testid="root">
+        <SliderTrack class="relative h-[20px] w-full grow rounded-full bg-secondary">
+            <SliderRange class="absolute h-full bg-primary rounded-full"/>
+        </SliderTrack>
+        <SliderThumb class="block h-[20px] w-[20px] rounded-full border-2 border-primary bg-background ring-offset-background transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 disabled:pointer-events-none disabled:opacity-50"/>
+    </Slider>
+</main>

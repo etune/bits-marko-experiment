@@ -19,7 +19,6 @@ export interface Input {
     }
 }>
 <!-- We expose checked state via renderBody so content can show indicator -->
-<return={ checked }>
 
 <const/{
     value,
@@ -34,12 +33,13 @@ export interface Input {
 <button
     type="button"
     role="radio"
-    aria-checked=checked
+    aria-checked=(checked ? "true" : "false")
     data-state=(checked ? "checked" : "unchecked")
     data-disabled=(disabled ? "" : undefined)
     disabled=disabled
     class=input.class
     onClick=handleClick
     ...attrs>
+    ITEM${" "}
     <${input.renderBody || input.content}({ checked })/>
 </button>

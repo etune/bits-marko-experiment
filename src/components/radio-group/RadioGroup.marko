@@ -1,57 +1,58 @@
+import { boolToEmptyStrOrUndef } from "../../internal/attrs";
+import { createId } from "../../internal/create-id";
 export interface Input {
     value?: string;
+    defaultValue?: string;
     onValueChange?: (value: string) => void;
+    disabled?: boolean;
+    required?: boolean;
+    name?: string;
     orientation?: "horizontal" | "vertical";
     dir?: "ltr" | "rtl";
-    name?: string;
-    required?: boolean;
-    disabled?: boolean;
     class?: string;
     renderBody?: Marko.Body;
     [key: string]: unknown;
 }
 
-<let/internalValue=(input.value ?? "")>
-<let/isControlled=input.value !== undefined>
-<const/value=(isControlled ? input.value : internalValue)>
+<const/{
+    value: inputValue,
+    defaultValue,
+    onValueChange,
+    disabled,
+    required,
+    name,
+    orientation,
+    dir,
+    class: className,
+    renderBody,
+    content,
+    ...attrs
+}=input>
+
+<let/internalValue=(defaultValue ?? "")>
+<const/isControlled=inputValue !== undefined>
+<const/value=(isControlled ? inputValue : internalValue)>
 
 <const/setValue=(newValue: string) => {
     if (!isControlled) {
         internalValue = newValue;
     }
-    input.onValueChange?.(newValue);
+    onValueChange?.(newValue);
 }>
 
-<return={
-    value,
-    setValue,
-    disabled: input.disabled,
-    required: input.required,
-    name: input.name,
-}>
-
-<const/{
-    value: inputValue,
-    onValueChange,
-    orientation: inputOrientation,
-    dir: inputDir,
-    name,
-    required,
-    disabled,
-    class: className,
-    renderBody,
-    ...attrs
-}=input>
+<const/id=createId()>
 
 <div
     role="radiogroup"
+    id=id
+    dir=dir
     data-radio-group-root=""
-    dir=(input.dir ?? "ltr")
-    data-orientation=(input.orientation ?? "vertical")
+    data-orientation=orientation
+    aria-disabled=(disabled ? "true" : undefined)
     data-disabled=(input.disabled ? "" : undefined)
     class=input.class
     ...attrs>
-    <${input.renderBody}(
+    <${input.renderBody || input.content}(
         {
             value,
             setValue,

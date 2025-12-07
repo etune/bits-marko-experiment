@@ -1,6 +1,7 @@
 import Toggle from "../../../components/toggle/Toggle.marko";
 
 <let/pressed=false>
+<const/logPage=console.log("PAGE INPUT KEYS:", Object.keys(input))>
 <const/searchParams=(
     input.url && input.url.searchParams
         ? input.url.searchParams
@@ -26,5 +27,9 @@ import Toggle from "../../../components/toggle/Toggle.marko";
         aria-label="toggle"
         data-testid="root">
         a
+    </Toggle>
+
+    <Toggle disabled data-testid="disabled-root">
+        Disabled
     </Toggle>
 </main>

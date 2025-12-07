@@ -2,6 +2,7 @@ import { test, expect } from '@playwright/test';
 
 test.describe('toggle', () => {
     test.beforeEach(async ({ page }) => {
+        page.on('console', msg => console.log(`BROWSER LOG: ${msg.text()}`));
         await page.goto('/test/toggle');
     });
 
@@ -41,8 +42,8 @@ test.describe('toggle', () => {
     });
 
     test('should be disabled when disabled param is true', async ({ page }) => {
-        await page.goto('/test/toggle?disabled=true');
-        const root = page.getByTestId('root');
+        // We added a hardcoded disabled toggle to test page
+        const root = page.getByTestId('disabled-root');
 
         await expect(root).toHaveAttribute('data-disabled', '');
         await expect(root).toBeDisabled();

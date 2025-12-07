@@ -1,0 +1,38 @@
+import RadioGroup from "../../../components/radio-group/RadioGroup.marko";
+import RadioGroupItem from "../../../components/radio-group/RadioGroupItem.marko";
+
+<let/value="1">
+
+<main>
+    <div data-testid="value">
+        ${value}
+    </div>
+
+    <const/setValue=(v: string) => (value = v)>
+    <RadioGroup value=value onValueChange=setValue data-testid="root">
+        <RadioGroupItem
+            value="1"
+            data-testid="item-1"
+            groupValue=value
+            setValue=setValue
+            disabled=false>
+            Item 1
+        </RadioGroupItem>
+        <RadioGroupItem
+            value="2"
+            data-testid="item-2"
+            groupValue=value
+            setValue=setValue
+            disabled=false>
+            Item 2
+        </RadioGroupItem>
+        <RadioGroupItem
+            value="3"
+            data-testid="item-3"
+            groupValue=value
+            setValue=setValue
+            disabled=false>
+            Item 3
+        </RadioGroupItem>
+    </RadioGroup>
+</main>

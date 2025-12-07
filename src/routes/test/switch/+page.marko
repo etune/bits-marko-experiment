@@ -1,0 +1,19 @@
+import Switch from "../../../components/switch/Switch.marko";
+import SwitchThumb from "../../../components/switch/SwitchThumb.marko";
+
+<let/checked=false>
+
+<main>
+    <div data-testid="output">
+        ${checked.toString()}
+    </div>
+
+    <Switch
+        checked=checked
+        onCheckedChange(val) {
+            checked = val;
+        }
+        data-testid="root">
+        <SwitchThumb data-testid="thumb"/>
+    </Switch>
+</main>

@@ -1,6 +1,6 @@
 export interface Input {
     value?: number[];
-    onValueChange?: (value: number[]) => void; // Updated callback signature
+    onValueChange?: (value: number[]) => void;
     min?: number;
     max?: number;
     step?: number;
@@ -14,7 +14,7 @@ export interface Input {
 
 <let/internalValue=(input.value ?? [0])>
 <let/dragging=false>
-<let/isControlled=input.value !== undefined>
+<const/isControlled=input.value !== undefined>
 <const/values=(isControlled ? input.value : internalValue)>
 
 <const/min=(input.min ?? 0)>
@@ -24,69 +24,59 @@ export interface Input {
 <const/dir=(input.dir ?? "ltr")>
 
 <const/updateValue=(newValue: number[]) => {
+    console.log("UPDATE VALUE:", newValue);
     if (!isControlled) {
         internalValue = newValue;
     }
     input.onValueChange?.(newValue);
-    input.onValueChange?.(newValue);
 }>
 
-<const/handlePointerDown=(
-    (e: PointerEvent) => {
-        // Basic Click-to-Jump implementation
-        const el = e.currentTarget as HTMLElement;
-        const rect = el.getBoundingClientRect();
-        const isVertical = orientation === "vertical";
+<const/handlePointerDown=(e: PointerEvent) => {
+    console.log("POINTER DOWN");
+    const el = e.currentTarget as HTMLElement;
+    const rect = el.getBoundingClientRect();
+    const isVertical = orientation === "vertical";
 
-        let percent;
-        if (isVertical) {
-            percent = 1 - (e.clientY - rect.top) / rect.height;
-        } else {
-            percent = (e.clientX - rect.left) / rect.width;
-            if (dir === "rtl") percent = 1 - percent;
-        }
-
-        // Clamp percent
-        if (percent < 0) percent = 0;
-        if (percent > 1) percent = 1;
-
-        // Map to value
-        const rawValue = min + percent * (max - min);
-
-        // Snap to step
-        const steppedValue = Math.round((rawValue - min) / step) * step + min;
-
-        // Update first thumb for now (TODO: closest thumb logic)
-        updateValue([steppedValue]);
+    let percent;
+    if (isVertical) {
+        percent = 1 - (e.clientY - rect.top) / rect.height;
+    } else {
+        percent = (e.clientX - rect.left) / rect.width;
+        if (dir === "rtl") percent = 1 - percent;
     }
-)>
 
-<const/handlePointerMove=(
-    (e: PointerEvent) => {
-        if (!dragging) return;
+    if (percent < 0) percent = 0;
+    if (percent > 1) percent = 1;
 
-        // Same logic as down (refactor to shared func?)
-        const el = e.currentTarget as HTMLElement;
-        const rect = el.getBoundingClientRect();
-        const isVertical = orientation === "vertical";
+    const rawValue = min + percent * (max - min);
+    const steppedValue = Math.round((rawValue - min) / step) * step + min;
 
-        let percent;
-        if (isVertical) {
-            percent = 1 - (e.clientY - rect.top) / rect.height;
-        } else {
-            percent = (e.clientX - rect.left) / rect.width;
-            if (dir === "rtl") percent = 1 - percent;
-        }
+    updateValue([steppedValue]);
+}>
 
-        if (percent < 0) percent = 0;
-        if (percent > 1) percent = 1;
+<const/handlePointerMove=(e: PointerEvent) => {
+    if (!dragging) return;
 
-        const rawValue = min + percent * (max - min);
-        const steppedValue = Math.round((rawValue - min) / step) * step + min;
+    const el = e.currentTarget as HTMLElement;
+    const rect = el.getBoundingClientRect();
+    const isVertical = orientation === "vertical";
 
-        updateValue([steppedValue]);
+    let percent;
+    if (isVertical) {
+        percent = 1 - (e.clientY - rect.top) / rect.height;
+    } else {
+        percent = (e.clientX - rect.left) / rect.width;
+        if (dir === "rtl") percent = 1 - percent;
     }
-)>
+
+    if (percent < 0) percent = 0;
+    if (percent > 1) percent = 1;
+
+    const rawValue = min + percent * (max - min);
+    const steppedValue = Math.round((rawValue - min) / step) * step + min;
+
+    updateValue([steppedValue]);
+}>
 
 <const/handlePointerUp=(e: PointerEvent) => {
     if (!dragging) return;
@@ -98,18 +88,7 @@ export interface Input {
     const el = e.currentTarget as HTMLElement;
     dragging = true;
     el.setPointerCapture(e.pointerId);
-    handlePointerDown(e); // Initial jump
-}>
-
-<return={
-    values,
-    min,
-    max,
-    step,
-    orientation,
-    dir,
-    updateValue,
-    disabled: input.disabled,
+    handlePointerDown(e);
 }>
 
 <const/{
@@ -127,7 +106,7 @@ export interface Input {
 }=input>
 
 <div
-    data-bits-slider-root=""
+    data-slider-root=""
     data-orientation=orientation
     data-disabled=(input.disabled ? "" : undefined)
     dir=dir
@@ -136,7 +115,7 @@ export interface Input {
     onPointerMove=handlePointerMove
     onPointerUp=handlePointerUp
     ...attrs>
-    <${input.renderBody}(
+    <${input.renderBody || input.content}(
         {
             values,
             min,
