@@ -51,18 +51,18 @@ export interface Input {
     }
 }/>
 
-<if=input.open>
-    <Portal>
-        <const/{
-            triggerRef,
-            open,
-            close,
-            sideOffset,
-            class: className,
-            renderBody,
-            ...attrs
-        }=input>
+<const/{
+    triggerRef,
+    open,
+    close,
+    sideOffset,
+    class: className,
+    renderBody,
+    ...attrs
+}=input>
 
+<if=open>
+    <Portal>
         <div
             id=contentId
             data-bits-combobox-content=""
@@ -70,8 +70,8 @@ export interface Input {
             class=className
             style="position: absolute; top: 0; left: 0; z-index: 50; box-sizing: border-box;"
             ...attrs>
-            <div style="position: relative; width: 100%; height: 100%" + "">
-                <${input.renderBody || input.content}/>
+            <div style="position: relative; width: 100%; height: 100%">
+                <${renderBody || input.content}/>
             </div>
         </div>
     </Portal>

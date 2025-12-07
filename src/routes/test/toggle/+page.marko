@@ -1,9 +1,12 @@
 import Toggle from "../../../components/toggle/Toggle.marko";
 
 <let/pressed=false>
-
-<const/url=new URL(input.url)>
-<const/disabled=url.searchParams.get("disabled") === "true">
+<const/searchParams=(
+    input.url && input.url.searchParams
+        ? input.url.searchParams
+        : new URLSearchParams()
+)>
+<const/disabled=searchParams.get("disabled") === "true">
 
 <main>
     <button
@@ -11,7 +14,7 @@ import Toggle from "../../../components/toggle/Toggle.marko";
         onClick() {
             pressed = !pressed;
         }>
-        ${pressed}
+        ${pressed.toString()}
     </button>
 
     <Toggle
