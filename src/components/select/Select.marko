@@ -10,7 +10,7 @@ export interface Input {
 <let/stateValue=input.value>
 <let/stateOpen=(input.open ?? false)>
 
-<let/triggerRef=null>
+<let/triggerRef=(null as HTMLElement | null)>
 
 <const/isControlledValue=input.value !== undefined>
 <const/isControlledOpen=input.open !== undefined>
@@ -38,15 +38,12 @@ export interface Input {
 }>
 
 <const/toggle=() => {
-    console.log("Select: toggle called, current open:", isOpen);
     handleOpenChange(!isOpen);
 }>
 
 <const/close=() => {
     handleOpenChange(false);
 }>
-
-<effect() {}/>
 
 <${input.renderBody}(
     {

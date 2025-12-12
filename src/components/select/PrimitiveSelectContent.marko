@@ -1,0 +1,167 @@
+import Portal from "../utilities/portal/Portal.marko";
+import { setupFloating } from "../../internal/floating/index";
+import { getDataOpenClosed } from "../../internal/attrs";
+
+export interface Input {
+    open?: boolean;
+    triggerRef?: HTMLElement | null;
+    close?: () => void;
+    sideOffset?: number;
+    class?: string;
+    renderBody?: Marko.Body;
+    [key: string]: unknown; // Allow other attributes
+}
+
+<id/contentId>
+<id/portalId>
+<id/wrapperId>
+
+<let/contentRef=null>
+<let/viewportRef=null>
+
+<script() {
+    // We need to wait for the Portal to actually mount the content into the DOM.
+    // The Portal script runs and appends the root, but the inner content (this div) 
+    // might not be available immediately in the same synchronous tick or before this script runs.
+    
+    let cleanupFloating: (() => void) | null = null;
+    let cleanupListeners: (() => void) | null = null;
+    let rafId: number | null = null;
+
+    const init = () => {
+        const wrapperEl = document.getElementById(wrapperId);
+        const contentEl = document.getElementById(contentId);
+        const rootEl = document.getElementById(portalId); // Verify portal exists too
+        
+        // precise check: open=true, trigger exists, wrapper and content exist
+        if (input.open && input.triggerRef && wrapperEl && contentEl) {
+            
+            // Setup floating on the WRAPPER
+            cleanupFloating = setupFloating(input.triggerRef, wrapperEl, {
+                placement: "bottom-start", 
+                offset: input.sideOffset || 0,
+                strategy: "fixed",
+            });
+
+            const handlePointerDown = (e) => {
+                // Check click outside wrapper (which contains content)
+                if (
+                    wrapperEl &&
+                    !wrapperEl.contains(e.target) &&
+                    input.triggerRef &&
+                    !input.triggerRef.contains(e.target)
+                ) {
+                    input.close?.();
+                }
+            };
+
+            const handleKeyDown = (e) => {
+                if (e.key === "Escape") {
+                    input.close?.();
+                }
+            };
+
+            document.addEventListener("pointerdown", handlePointerDown);
+            document.addEventListener("keydown", handleKeyDown);
+
+            cleanupListeners = () => {
+                document.removeEventListener("pointerdown", handlePointerDown);
+                document.removeEventListener("keydown", handleKeyDown);
+            };
+        } else if (input.open) {
+             // If open is true but elements missing, retry next frame
+             rafId = requestAnimationFrame(init);
+        }
+    };
+
+    init();
+
+    return () => {
+        if (rafId) cancelAnimationFrame(rafId);
+        if (cleanupFloating) cleanupFloating();
+        if (cleanupListeners) cleanupListeners();
+    };
+}/>
+
+<const/{
+    open,
+    triggerRef,
+    close,
+    sideOffset,
+    renderBody: childContent,
+    ...attrs
+}=input>
+
+<const/baseClass=input.class>
+
+<if=open>
+  <!-- 
+    Inlined Portal logic to bypass component boundary issues.
+    Scripts above handle life-cycle.
+  -->
+  
+  <script() {
+      let rafId;
+      const move = () => {
+          const rootEl = document.getElementById(portalId);
+          if (rootEl) {
+              document.body.appendChild(rootEl);
+              
+              // Focus the content/viewport so keyboard navigation works
+              const contentEl = document.getElementById(contentId);
+              if (contentEl) {
+                  const viewport = contentEl.querySelector('[data-radix-select-viewport]');
+                  if (viewport instanceof HTMLElement) {
+                      viewport.focus();
+                  } else {
+                      contentEl.focus();
+                  }
+              }
+          } else {
+             // Retry if element not found yet
+             rafId = requestAnimationFrame(move);
+          }
+      };
+      move();
+
+      return () => {
+          if (rafId) cancelAnimationFrame(rafId);
+          const rootEl = document.getElementById(portalId);
+          if (rootEl && rootEl.parentNode) {
+              rootEl.parentNode.removeChild(rootEl);
+          }
+      };
+  }/>
+  
+  <div id=portalId>
+    <div 
+        id=wrapperId
+        style={
+            position: "fixed",
+            top: 0,
+            left: 0,
+            zIndex: 50,
+            minWidth: "max-content"
+        }
+    >
+        <div
+            id=contentId
+            ref=(el) => (contentRef = el)
+            data-bits-select-content=""
+            data-state=getDataOpenClosed(open)
+            ...attrs
+            class=baseClass
+            style={
+                outline: "none",
+                "--radix-select-trigger-width": "var(--radix-popper-anchor-width)",
+                "--radix-select-content-transform-origin": "var(--radix-popper-transform-origin)",
+                "--radix-select-content-available-width": "var(--radix-popper-available-width)",
+                "--radix-select-content-available-height": "var(--radix-popper-available-height)",
+            }>
+            <div data-radix-select-viewport="" class="p-1" style={ position: "relative", flex: 1, overflow: "auto" }>
+                <${childContent || input.content}/>
+            </div>
+        </div>
+    </div>
+  </div>
+</if>

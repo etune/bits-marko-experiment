@@ -1,3 +1,4 @@
+
 import { getDataOpenClosed, boolToStr } from "../../internal/attrs";
 export interface Input {
     disabled?: boolean;
@@ -19,8 +20,9 @@ export interface Input {
 
 <id/triggerId>
 
-<effect() {
+<script() {
     const el = document.getElementById(triggerId);
+    console.log("SelectTrigger: mounted, id:", triggerId, "el:", el, "setTriggerRef present:", !!input.setTriggerRef);
     if (el) {
         input.setTriggerRef?.(el);
     }
@@ -28,7 +30,6 @@ export interface Input {
 
 <const/{
     disabled: inputDisabled,
-    class: className,
     open,
     toggle,
     setTriggerRef,
@@ -49,7 +50,7 @@ export interface Input {
     data-bits-select-trigger=""
     disabled=inputDisabled
     onClick=handleClick
-    class=className
+    class=input.class
     ...attrs>
     <${renderBody || input.content}/>
 </button>

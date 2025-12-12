@@ -1,6 +1,7 @@
-<const/{ value, placeholder, class: className, renderBody, ...attrs }=input>
+import { cn } from "../../lib/utils";
+<const/{ value, placeholder, renderBody, ...attrs }=input>
 
-<span data-bits-select-value="" class=className ...attrs>
+<span class=cn("pointer-events-none", input.class) ...attrs>
     <if=value>
         ${value}
     </if>
