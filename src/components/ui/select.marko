@@ -1,0 +1,16 @@
+import Select from "../../components/select/Select.marko";
+
+export interface Input {
+    value?: string;
+    onValueChange?: (value: string) => void;
+    open?: boolean;
+    onOpenChange?: (open: boolean) => void;
+    renderBody?: Marko.Body;
+    [key: string]: unknown;
+}
+
+<Select ...input>
+    <@renderBody|params|>
+        <${input.renderBody}(params)/>
+    </@renderBody>
+</Select>

@@ -1,0 +1,35 @@
+import { cn } from "../../lib/utils";
+import RadioGroupItem from "../../components/radio-group/RadioGroupItem.marko";
+export interface Input {
+    class?: string;
+    value: string;
+    // Context props
+    groupValue?: string;
+    setValue?: (value: string) => void;
+    disabled?: boolean;
+    [key: string]: unknown;
+}
+
+<const/{ class: className, ...props }=input>
+
+<RadioGroupItem
+    class=cn(
+        "aspect-square h-4 w-4 rounded-full border border-primary text-primary ring-offset-background focus:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 disabled:cursor-not-allowed disabled:opacity-50",
+        className,
+    )
+    ...props>
+    <@content|{ checked }|>
+        <div class=cn("flex items-center justify-center", !checked && "hidden")>
+            <svg
+                xmlns="http://www.w3.org/2000/svg"
+                width="24"
+                height="24"
+                viewBox="0 0 24 24"
+                fill="currentColor"
+                stroke="none"
+                class="h-2.5 w-2.5 fill-current text-current">
+                <circle cx="12" cy="12" r="12"/>
+            </svg>
+        </div>
+    </@content>
+</RadioGroupItem>

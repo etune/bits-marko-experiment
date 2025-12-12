@@ -1,5 +1,5 @@
 import { boolToEmptyStrOrUndef } from "../../internal/attrs";
-import { createId } from "../../internal/create-id";
+
 export interface Input {
     value?: string;
     defaultValue?: string;
@@ -23,7 +23,6 @@ export interface Input {
     name,
     orientation,
     dir,
-    class: className,
     renderBody,
     content,
     ...attrs
@@ -40,7 +39,8 @@ export interface Input {
     onValueChange?.(newValue);
 }>
 
-<const/id=createId()>
+<id/autoId>
+<const/id=(input.id ?? autoId)>
 
 <div
     role="radiogroup"

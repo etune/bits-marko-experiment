@@ -1,3 +1,4 @@
+import { cn } from "../../lib/utils";
 import { getDataOpenClosed } from "../../internal/attrs";
 export interface Input {
     open?: boolean;
@@ -7,13 +8,16 @@ export interface Input {
     [key: string]: unknown;
 }
 
-<const/{ open, close, class: className, renderBody, ...attrs }=input>
+<const/{ open, close, renderBody, ...attrs }=input>
 
 <if=input.open>
     <div
         data-bits-dialog-overlay=""
         data-state=getDataOpenClosed(input.open ?? false)
-        class=input.class
+        class=cn(
+            "fixed inset-0 z-50 bg-black/80  data-[state=open]:animate-in data-[state=closed]:animate-out data-[state=closed]:fade-out-0 data-[state=open]:fade-in-0",
+            input.class
+        )
         ...attrs
         onClick=() => {
             // Often overlay click closes dialog, but bits-ui separates interactOutside

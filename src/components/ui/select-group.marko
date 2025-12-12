@@ -1,0 +1,16 @@
+import { cn } from "../../lib/utils";
+
+export interface Input {
+    class?: string;
+    renderBody?: Marko.Body;
+    [key: string]: unknown;
+}
+
+<div
+    data-slot="select-group"
+    role="group"
+    class=cn("w-full", input.class)
+    ...input
+>
+    <${input.renderBody}/>
+</div>

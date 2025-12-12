@@ -5,6 +5,7 @@ export interface FloatingOptions {
   offset?: number;
   arrowPadding?: number;
   arrowElement?: HTMLElement | null;
+  strategy?: 'absolute' | 'fixed';
 }
 
 export function setupFloating(
@@ -26,8 +27,10 @@ export function setupFloating(
     computePosition(referenceEl, floatingEl, {
       placement: (options.placement as any) || 'bottom',
       middleware,
-    }).then(({ x, y, placement, middlewareData }) => {
+      strategy: options.strategy || 'absolute',
+    }).then(({ x, y, placement, middlewareData, strategy }) => {
       Object.assign(floatingEl.style, {
+        position: strategy,
         left: `${x}px`,
         top: `${y}px`,
       });

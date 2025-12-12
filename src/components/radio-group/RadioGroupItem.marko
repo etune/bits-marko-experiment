@@ -1,3 +1,4 @@
+
 export interface Input {
     value: string;
     // Context passed from parent
@@ -25,7 +26,6 @@ export interface Input {
     groupValue,
     setValue,
     disabled: inputDisabled,
-    class: className,
     renderBody,
     ...attrs
 }=input>
@@ -40,6 +40,5 @@ export interface Input {
     class=input.class
     onClick=handleClick
     ...attrs>
-    ITEM${" "}
     <${input.renderBody || input.content}({ checked })/>
 </button>

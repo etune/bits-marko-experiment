@@ -4,7 +4,7 @@ import {
     getAriaChecked,
     getCheckboxDataState,
 } from "../../internal/attrs";
-import { createId } from "../../internal/create-id";
+
 export interface Input {
     checked?: boolean;
     onCheckedChange?: (checked: boolean) => void;
@@ -22,7 +22,8 @@ export interface Input {
 
 <let/checked=(input.checked ?? false)>
 <let/indeterminate=(input.indeterminate ?? false)>
-<const/id=(input.id ?? createId())>
+<id/autoId>
+<const/id=(input.id ?? autoId)>
 
 <const/handleClick=(e) => {
     if (input.disabled) return;
@@ -58,7 +59,6 @@ export interface Input {
     required,
     name,
     value,
-    class: className,
     id: inputId,
     renderBody,
     indicator,

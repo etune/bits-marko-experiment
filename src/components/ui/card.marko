@@ -1,0 +1,19 @@
+import { cn } from "../../lib/utils";
+<!-- CARD -->
+export interface Input {
+    class?: string;
+    renderBody?: Marko.Body;
+    content?: Marko.Body;
+    [key: string]: unknown;
+}
+
+<const/{ renderBody, content, ...props }=input>
+
+<div
+    class=cn(
+        "rounded-lg border bg-card text-card-foreground shadow-sm",
+        input.class
+    )
+    ...props>
+    <${renderBody || content}/>
+</div>

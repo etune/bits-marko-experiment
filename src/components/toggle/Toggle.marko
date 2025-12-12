@@ -1,5 +1,5 @@
 import { getToggleDataState } from "./toggle-state";
-import { createId } from "../../internal/create-id";
+
 export interface Input {
   pressed?: boolean;
   onPressedChange?: (pressed: boolean) => void;
@@ -14,7 +14,8 @@ export interface Input {
 <const/isControlled=input.pressed !== undefined>
 <const/pressed=(isControlled ? input.pressed : internalPressed)>
 
-<const/id=(input.id ?? createId())>
+<id/autoId>
+<const/id=(input.id ?? autoId)>
 
 <const/handleClick=(e) => {
   if (input.disabled) return;
@@ -29,7 +30,6 @@ export interface Input {
   pressed: inputPressed,
   onPressedChange,
   disabled,
-  class: className,
   id: inputId,
   renderBody,
   ...attrs

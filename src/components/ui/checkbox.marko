@@ -1,0 +1,41 @@
+import { cn } from "../../lib/utils";
+import PrimitiveCheckbox from "../../components/checkbox/Checkbox.marko";
+
+export interface Input {
+    class?: string;
+    checked?: boolean;
+    onCheckedChange?: (checked: boolean) => void;
+    [key: string]: unknown;
+}
+
+<const/{ ...props }=input>
+
+<PrimitiveCheckbox
+    class=cn(
+        "peer h-4 w-4 shrink-0 rounded-sm border border-primary ring-offset-background focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 disabled:cursor-not-allowed disabled:opacity-50 data-[state=checked]:bg-primary data-[state=checked]:text-primary-foreground",
+        input.class
+    )
+    ...props
+>
+    <@content|{ checked }|>
+        <div class=cn(
+            "flex items-center justify-center text-current",
+            !checked && "hidden"
+        )>
+            <svg
+                xmlns="http://www.w3.org/2000/svg"
+                width="24"
+                height="24"
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="2"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+                class="h-4 w-4"
+            >
+                <polyline points="20 6 9 17 4 12" />
+            </svg>
+        </div>
+    </@content>
+</PrimitiveCheckbox>

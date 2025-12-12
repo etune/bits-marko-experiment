@@ -1,0 +1,11 @@
+import { cn } from "../../lib/utils";
+
+export interface Input {
+    class?: string;
+    [key: string]: unknown;
+}
+
+<div
+    class=cn("-mx-1 my-1 h-px bg-muted", input.class)
+    ...input
+/>

@@ -1,12 +1,14 @@
+<!--
 export interface Input {
     class?: string;
     renderBody?: Marko.Body;
     [key: string]: unknown;
 }
+-->
 
 <id/portalId>
 
-<effect() {
+<script() {
     const rootEl = document.getElementById(portalId);
     if (rootEl) {
         document.body.appendChild(rootEl);
@@ -18,7 +20,7 @@ export interface Input {
     }
 }/>
 
-<const/{ class: className, renderBody, ...attrs }=input>
+<const/{ renderBody, ...attrs }=input>
 
 <div id=portalId class=input.class ...attrs>
     <${input.renderBody}/>
