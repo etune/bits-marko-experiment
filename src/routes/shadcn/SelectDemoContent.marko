@@ -1,0 +1,69 @@
+import Select from "../../components/ui/select.marko";
+import SelectTrigger from "../../components/ui/select-trigger.marko";
+import SelectValue from "../../components/ui/select-value.marko";
+import SelectContent from "../../components/ui/select-content.marko";
+import SelectItem from "../../components/ui/select-item.marko";
+import SelectLabel from "../../components/ui/select-label.marko";
+import SelectSeparator from "../../components/ui/select-separator.marko";
+
+<div class="flex items-center gap-4">
+    <Select>
+        <@renderBody|{ value, open, toggle, setTriggerRef, handleValueChange, close, triggerRef }|>
+            <SelectTrigger 
+                open=open 
+                toggle=toggle 
+                class="w-[180px]"
+                setTriggerRef=setTriggerRef
+            >
+                <SelectValue placeholder="Theme" value=value />
+            </SelectTrigger>
+
+            <SelectContent 
+                open=open 
+                triggerRef=triggerRef 
+                close=close
+            >
+                <!-- SelectContent Primitive renderBody -->
+                <!-- It seems SelectContent Wrapper must pass `renderBody`?
+                     My Wrapper (Step 5181 reverted) just renders children.
+                     Wait, `SelectContent` primitive uses a portal.
+                     It doesn't seem to expose variables to its children.
+                     So children (SelectItem) need to access `handleValueChange`, `close`, `value` (for selection check).
+                     The primitive SelectItem needs: onSelect, close, selectedValue.
+                     
+                     I need to pass these to EACH Item.
+                     This is verbose.
+                -->
+                <SelectItem value="light" selectedValue=value onSelect=handleValueChange close=close>Light</SelectItem>
+                <SelectItem value="dark" selectedValue=value onSelect=handleValueChange close=close>Dark</SelectItem>
+                <SelectItem value="system" selectedValue=value onSelect=handleValueChange close=close>System</SelectItem>
+            </SelectContent>
+        </@renderBody>
+    </Select>
+
+    <Select>
+        <@renderBody|{ value, open, toggle, setTriggerRef, handleValueChange, close, triggerRef }|>
+            <SelectTrigger 
+                open=open 
+                toggle=toggle 
+                class="w-[180px]"
+                setTriggerRef=setTriggerRef
+            >
+                <SelectValue placeholder="Fruits" value=value />
+            </SelectTrigger>
+            <SelectContent 
+                open=open 
+                triggerRef=triggerRef 
+                close=close
+            >
+                <SelectLabel>Fruits</SelectLabel>
+                <SelectItem value="apple" selectedValue=value onSelect=handleValueChange close=close>Apple</SelectItem>
+                <SelectItem value="banana" selectedValue=value onSelect=handleValueChange close=close>Banana</SelectItem>
+                <SelectItem value="blueberry" selectedValue=value onSelect=handleValueChange close=close>Blueberry</SelectItem>
+                <SelectSeparator />
+                <SelectItem value="grapes" selectedValue=value onSelect=handleValueChange close=close>Grapes</SelectItem>
+                <SelectItem value="pineapple" selectedValue=value onSelect=handleValueChange close=close>Pineapple</SelectItem>
+            </SelectContent>
+        </@renderBody>
+    </Select>
+</div>
