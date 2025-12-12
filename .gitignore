@@ -4,3 +4,9 @@ dist
 .env
 playwright-report/
 test-results/
+
+# Debug files
+debug.html
+debug_output.html
+output.html
+build_log.txt
